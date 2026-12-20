@@ -1,5 +1,7 @@
 const AUTH_SESSION_KEY = 'sehatplus_akun_session_v1';
+const CLINIC_PROFILE_CACHE_KEY = 'sehatplus_klinik_profile_v1';
 let authPhotoBase64 = '';
+let clinicLogoBase64 = '';
 let __refreshLoaderDismissed = false;
 let __refreshLoaderMinTimer = null;
 
@@ -23,16 +25,16 @@ function isBerandaDomReady() {
 
 async function runBerandaDataLoaders_() {
   const candidateFns = [
-  'syncBerandaRealtimeFromSheet',
-  'loadBerandaData',
-  'fetchBerandaData',
-  'initBeranda',
-  'loadPatients',
-  'loadBerobat',
-  'loadRekamMedis',
-  'renderBeranda',
-  'refreshDashboard'
-];
+    'syncBerandaRealtimeFromSheet',
+    'loadBerandaData',
+    'fetchBerandaData',
+    'initBeranda',
+    'loadPatients',
+    'loadBerobat',
+    'loadRekamMedis',
+    'renderBeranda',
+    'refreshDashboard'
+  ];
 
   const tasks = [];
   for (const fnName of candidateFns) {
@@ -101,7 +103,6 @@ function saveAuthSession(sessionData, remember = true) {
       localStorage.removeItem(AUTH_SESSION_KEY);
     }
   } catch (_) {
-    // Fallback jika kuota storage penuh (misal foto terlalu besar)
     const compactData = {
       token: sessionData.token,
       user: { ...sessionData.user, foto: '' }
@@ -109,6 +110,219 @@ function saveAuthSession(sessionData, remember = true) {
     localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(compactData));
   }
   document.documentElement.setAttribute('data-auth-ok', '1');
+}
+
+function readClinicProfileCache_() {
+  try {
+    const raw = localStorage.getItem(CLINIC_PROFILE_CACHE_KEY) || sessionStorage.getItem(CLINIC_PROFILE_CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveClinicProfileCache_(klinikData) {
+  try {
+    localStorage.setItem(CLINIC_PROFILE_CACHE_KEY, JSON.stringify(klinikData));
+  } catch (_) {
+    try {
+      const compact = { ...klinikData, logo: '' };
+      localStorage.setItem(CLINIC_PROFILE_CACHE_KEY, JSON.stringify(compact));
+    } catch (_) {}
+  }
+}
+
+function applyClinicProfileToUi_(klinik) {
+  if (!klinik) return;
+  const namaKlinik = String(klinik.namaKlinik || '').trim();
+  const logo = String(klinik.logo || '').trim();
+
+  if (namaKlinik) {
+    document.querySelectorAll('[data-clinic-name]').forEach((el) => {
+      el.textContent = namaKlinik;
+    });
+  }
+  if (logo) {
+    document.querySelectorAll('[data-clinic-logo]').forEach((img) => {
+      img.src = logo;
+      img.classList.remove('hidden');
+    });
+  }
+}
+
+function handleClinicLogoUpload(inputEl) {
+  const file = inputEl?.files?.[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxSize = 200;
+      const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      clinicLogoBase64 = canvas.toDataURL('image/jpeg', 0.7);
+      const preview = document.getElementById('clinic-logo-preview');
+      const placeholder = document.getElementById('clinic-logo-placeholder');
+      if (preview) {
+        preview.src = clinicLogoBase64;
+        preview.classList.remove('hidden');
+      }
+      placeholder?.classList.add('hidden');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openClinicOnboardingScreen(user) {
+  const screen = document.getElementById('clinic-onboarding-screen');
+  const authScreen = document.getElementById('auth-screen');
+  const shell = document.getElementById('app-shell');
+
+  authScreen?.classList.add('hidden');
+  shell?.classList.add('auth-locked');
+  screen?.classList.remove('hidden');
+  hideRefreshLoader(0);
+
+  const badgeEl = document.getElementById('clinic-onboard-username-badge');
+  const pemilikInput = document.getElementById('clinic-reg-pemilik');
+  const hpInput = document.getElementById('clinic-reg-hp');
+
+  if (badgeEl) badgeEl.textContent = user?.username ? `@${user.username}` : '@baru';
+  if (pemilikInput && !pemilikInput.value && user?.nama) {
+    pemilikInput.value = user.nama;
+  }
+  if (hpInput && !hpInput.value && (user?.noHp || user?.no_hp)) {
+    hpInput.value = typeof normalizePhoneKeepZero_ === 'function'
+      ? normalizePhoneKeepZero_(user.noHp || user.no_hp)
+      : String(user.noHp || user.no_hp);
+  }
+}
+
+function closeClinicOnboardingScreen() {
+  document.getElementById('clinic-onboarding-screen')?.classList.add('hidden');
+  document.getElementById('app-shell')?.classList.remove('auth-locked');
+}
+
+async function ensureUserClinicRegistered_(user, forceNewUser = false) {
+  if (!user?.username) return false;
+
+  const cached = readClinicProfileCache_();
+  if (!forceNewUser && cached && String(cached.username || '').toLowerCase() === user.username.toLowerCase()) {
+    applyClinicProfileToUi_(cached);
+    closeClinicOnboardingScreen();
+    return true;
+  }
+
+  try {
+    const url = `${APPS_SCRIPT_URL}${APPS_SCRIPT_URL.includes('?') ? '&' : '?'}route=admin&sheet=Klinik&action=getKlinik&username=${encodeURIComponent(user.username)}&_t=${Date.now()}`;
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if (data?.success && data.hasKlinik && data.klinik) {
+      saveClinicProfileCache_(data.klinik);
+      applyClinicProfileToUi_(data.klinik);
+      closeClinicOnboardingScreen();
+      return true;
+    }
+  } catch (err) {
+    console.warn('Gagal memeriksa profil Klinik:', err);
+    if (!forceNewUser && cached) {
+      applyClinicProfileToUi_(cached);
+      return true;
+    }
+  }
+
+  openClinicOnboardingScreen(user);
+  return false;
+}
+
+async function enterBerandaWithLoader_(user) {
+  closeClinicOnboardingScreen();
+  __refreshLoaderDismissed = false;
+  window.__BERANDA_RENDER_DONE__ = false;
+
+  showRefreshLoader(user?.nama || '');
+  applyAuthenticatedUser(user);
+
+  const minDisplayPromise = new Promise((resolve) => {
+    __refreshLoaderMinTimer = setTimeout(resolve, 450);
+  });
+
+  await runBerandaDataLoaders_();
+  await Promise.all([minDisplayPromise, waitForBerandaRendered(9000)]);
+  hideRefreshLoader(150);
+}
+
+async function submitClinicOnboarding(event) {
+  event.preventDefault();
+  const btn = document.getElementById('btn-submit-clinic-onboarding');
+  const orig = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan Profil Klinik...</span>';
+  }
+
+  try {
+    const session = readAuthSession();
+    const username = session?.user?.username || '';
+    if (!username) throw new Error('Sesi akun tidak ditemukan, silakan login ulang');
+
+    const rawHp = document.getElementById('clinic-reg-hp')?.value || '';
+    const cleanHp = typeof normalizePhoneKeepZero_ === 'function'
+      ? normalizePhoneKeepZero_(rawHp)
+      : rawHp.trim();
+
+    const payload = {
+      route: 'admin',
+      sheet: 'Klinik',
+      action: 'registerKlinik',
+      username,
+      namaKlinik: document.getElementById('clinic-reg-nama')?.value.trim() || '',
+      alamatKlinik: document.getElementById('clinic-reg-alamat')?.value.trim() || '',
+      noHpKlinik: cleanHp,
+      namaPemilik: document.getElementById('clinic-reg-pemilik')?.value.trim() || '',
+      logo: clinicLogoBase64
+    };
+
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data?.success) throw new Error(data?.message || 'Gagal menyimpan data klinik');
+
+    const savedKlinik = data.klinik || payload;
+    saveClinicProfileCache_(savedKlinik);
+    applyClinicProfileToUi_(savedKlinik);
+
+    clinicLogoBase64 = '';
+    document.getElementById('form-clinic-onboarding')?.reset();
+    document.getElementById('clinic-logo-preview')?.classList.add('hidden');
+    document.getElementById('clinic-logo-placeholder')?.classList.remove('hidden');
+
+    await enterBerandaWithLoader_(session.user);
+
+    if (typeof showToast === 'function') {
+      showToast('Klinik berhasil didaftarkan ✓', { type: 'success', title: 'Selamat Datang' });
+    }
+  } catch (err) {
+    if (typeof showToast === 'function') {
+      showToast(err.message || 'Gagal mendaftarkan klinik', { type: 'warning', title: 'Pendaftaran Klinik' });
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    }
+  }
 }
 
 function showRefreshLoader(userName = '') {
@@ -228,6 +442,25 @@ function applyAuthenticatedUser(user) {
     if (accNama && user.nama) accNama.value = user.nama;
     if (accEmail && user.email) accEmail.value = user.email;
     if (avatarImg && user.foto) avatarImg.src = user.foto;
+
+    if (typeof renderAccountSettingsForm_ === 'function') {
+      renderAccountSettingsForm_(user);
+    }
+  }
+
+  const cachedKlinik = readClinicProfileCache_();
+  if (cachedKlinik) {
+    applyClinicProfileToUi_(cachedKlinik);
+  }
+
+  if (typeof syncPaymentHistoryFromSheet === 'function' && !window.__RIWAYAT_BOOT_SYNCED__) {
+    window.__RIWAYAT_BOOT_SYNCED__ = true;
+    syncPaymentHistoryFromSheet(false);
+  }
+
+  if (typeof syncAccountSettingsFromSheet === 'function' && !window.__ACCOUNT_BOOT_SYNCED__) {
+    window.__ACCOUNT_BOOT_SYNCED__ = true;
+    syncAccountSettingsFromSheet(false);
   }
 }
 
@@ -238,12 +471,20 @@ function lockAuthScreen() {
   document.documentElement.setAttribute('data-app-ready', '1');
   shell?.classList.add('auth-locked');
   authScreen?.classList.remove('hidden');
+  document.getElementById('clinic-onboarding-screen')?.classList.add('hidden');
   switchAuthMode('login');
 }
 
 function logoutAkunSession() {
   localStorage.removeItem(AUTH_SESSION_KEY);
   sessionStorage.removeItem(AUTH_SESSION_KEY);
+  localStorage.removeItem(CLINIC_PROFILE_CACHE_KEY);
+  sessionStorage.removeItem(CLINIC_PROFILE_CACHE_KEY);
+  window.__RIWAYAT_BOOT_SYNCED__ = false;
+  window.__ACCOUNT_BOOT_SYNCED__ = false;
+  if (typeof accountDraftPhotoBase64 !== 'undefined') accountDraftPhotoBase64 = '';
+  authPhotoBase64 = '';
+  clinicLogoBase64 = '';
   if (typeof closeLogoutConfirmModal === 'function') closeLogoutConfirmModal();
   lockAuthScreen();
   showToast('Anda telah keluar dari sesi akun', { type: 'info', title: 'Log Out' });
@@ -275,7 +516,22 @@ async function submitLoginAkun(event) {
 
     const rememberMe = document.getElementById('login-remember')?.checked ?? true;
     saveAuthSession({ token: data.token, user: data.user }, rememberMe);
-    applyAuthenticatedUser(data.user);
+
+    if (data.klinik) {
+      saveClinicProfileCache_(data.klinik);
+      applyClinicProfileToUi_(data.klinik);
+    }
+
+    const hasClinic = data.klinik
+      ? true
+      : await ensureUserClinicRegistered_(data.user, false);
+
+    if (!hasClinic) {
+      showToast('Lengkapi profil klinik Anda terlebih dahulu', { type: 'info', title: 'Setup Klinik' });
+      return;
+    }
+
+    await enterBerandaWithLoader_(data.user);
     showToast(`Selamat datang, ${data.user?.nama || 'Admin'} ✓`, { type: 'success', title: 'Login Berhasil' });
   } catch (err) {
     showToast(err.message || 'Gagal login', { type: 'warning', title: 'Login Gagal' });
@@ -293,6 +549,11 @@ async function submitRegisterAkun(event) {
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mendaftarkan...</span>';
 
   try {
+    const rawHp = document.getElementById('reg-akun-hp').value.trim();
+    const cleanHp = typeof normalizePhoneKeepZero_ === 'function'
+      ? normalizePhoneKeepZero_(rawHp)
+      : rawHp;
+
     const payload = {
       route: 'admin',
       sheet: 'Akun',
@@ -301,7 +562,7 @@ async function submitRegisterAkun(event) {
       username: document.getElementById('reg-akun-username').value.trim(),
       email: document.getElementById('reg-akun-email').value.trim(),
       nama: document.getElementById('reg-akun-nama').value.trim(),
-      noHp: document.getElementById('reg-akun-hp').value.trim(),
+      noHp: cleanHp,
       foto: authPhotoBase64,
       password: document.getElementById('reg-akun-password').value
     };
@@ -315,13 +576,15 @@ async function submitRegisterAkun(event) {
     if (!data.success) throw new Error(data.message || 'Registrasi gagal');
 
     saveAuthSession({ token: data.token, user: data.user }, true);
+    localStorage.removeItem(CLINIC_PROFILE_CACHE_KEY);
+    sessionStorage.removeItem(CLINIC_PROFILE_CACHE_KEY);
     document.getElementById('form-auth-register').reset();
     authPhotoBase64 = '';
     document.getElementById('reg-foto-preview')?.classList.add('hidden');
     document.getElementById('reg-foto-placeholder')?.classList.remove('hidden');
 
-    applyAuthenticatedUser(data.user);
-    showToast('Akun berhasil didaftarkan ke sheet Akun ✓', { type: 'success', title: 'Registrasi Sukses' });
+    openClinicOnboardingScreen(data.user);
+    showToast('Akun berhasil dibuat, silakan lengkapi profil klinik', { type: 'success', title: 'Registrasi Sukses' });
   } catch (err) {
     showToast(err.message || 'Gagal mendaftar', { type: 'warning', title: 'Registrasi Gagal' });
   } finally {
@@ -349,6 +612,9 @@ async function submitRegisterAkun(event) {
   });
 
   const startGate = async () => {
+    const hasClinic = await ensureUserClinicRegistered_(session.user, false);
+    if (!hasClinic) return;
+
     await runBerandaDataLoaders_();
     await Promise.all([minDisplayPromise, waitForBerandaRendered(9000)]);
     hideRefreshLoader(150);
