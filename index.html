@@ -321,6 +321,151 @@
     </div>
 </div> 
 
+<!-- ==================== SCREEN: PENDAFTARAN PROFIL KLINIK (USER BARU) ==================== -->
+<div id="clinic-onboarding-screen"
+    onscroll="syncClinicOnboardingStickyHeader_(this)"
+    class="hidden fixed inset-0 z-[92] overflow-y-auto no-scrollbar bg-gradient-to-b from-[#071A3E] via-[#0F4C9C] to-[#1565C0]">
+
+    <!-- Ambient Glow Atas -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 h-64 overflow-hidden">
+        <div class="clinic-glow-orb absolute -top-20 -right-14 w-64 h-64 rounded-full bg-sky-300/30 blur-3xl"></div>
+        <div class="clinic-glow-orb absolute top-10 -left-20 w-56 h-56 rounded-full bg-cyan-400/20 blur-3xl" style="animation-delay: -3s;"></div>
+    </div>
+
+    <div class="min-h-full w-full max-w-[430px] mx-auto flex flex-col justify-between">
+
+        <!-- Header Sticky Atas -->
+        <div id="clinic-onboarding-header"
+            class="clinic-sticky-header clinic-hero-anim px-5 pt-5 pb-4 text-white">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+                    <span id="clinic-onboard-username-badge" class="text-[11px] font-extrabold tracking-wide">@username</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[10.5px] font-bold text-sky-100">
+                    <span class="w-5 h-1.5 rounded-full bg-emerald-300/90"></span>
+                    <span class="w-9 h-1.5 rounded-full bg-white"></span>
+                    <span class="ml-1">2/2</span>
+                </div>
+            </div>
+
+            <p class="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-sky-200/90">
+                Aktivasi Ruang Kerja
+            </p>
+            <h2 class="text-[22px] font-black tracking-tight leading-tight mt-0.5">
+                Profil Klinik Anda
+            </h2>
+            <p id="clinic-onboarding-desc" class="text-xs text-blue-100/85 mt-1 leading-relaxed transition-all duration-200">
+                Lengkapi identitas klinik untuk header, rekam medis, dan struk. Username serta tanggal daftar otomatis.
+            </p>
+        </div>
+
+        <!-- Form Full-Bleed Kiri-Kanan dengan Radius Atas -->
+        <form id="form-clinic-onboarding" onsubmit="submitClinicOnboarding(event)"
+            class="clinic-sheet-full relative z-10 flex-1 w-full rounded-t-[36px] bg-[#F6FAFF] px-5 pt-6 pb-8 shadow-[0_-18px_48px_rgba(7,26,62,0.35)] border-t border-white/80 space-y-4">
+
+            <!-- Handle Dekoratif -->
+            <div class="flex justify-center -mt-2 mb-1">
+                <span class="w-11 h-1.5 rounded-full bg-slate-200"></span>
+            </div>
+
+            <!-- Upload Logo Klinik (Kolom F) -->
+            <div class="clinic-row-anim flex items-center gap-3.5 pb-4 border-b border-slate-200/70"
+                style="animation-delay: 70ms;">
+                <label class="relative w-16 h-16 rounded-2xl bg-white border-2 border-dashed border-[#1565C0]/35 hover:border-[#1565C0] overflow-hidden flex items-center justify-center cursor-pointer shrink-0 shadow-sm transition group">
+                    <img id="clinic-logo-preview" src="" alt="Logo Klinik" class="hidden w-full h-full object-cover">
+                    <div id="clinic-logo-placeholder" class="text-center text-[#1565C0]">
+                        <i class="fa-solid fa-tooth text-lg block group-hover:scale-110 transition-transform"></i>
+                        <span class="text-[9px] font-extrabold uppercase tracking-wider mt-0.5 block">Logo</span>
+                    </div>
+                    <input id="clinic-logo-file" type="file" accept="image/*" onchange="handleClinicLogoUpload(this)" class="hidden">
+                </label>
+
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                        <p class="text-xs font-extrabold text-[#131D3B]">Logo Klinik</p>
+                        <span class="text-[9.5px] font-bold text-[#1565C0] bg-[#EBF3FE] px-2 py-0.5 rounded-full">Opsional</span>
+                    </div>
+                    <p class="text-[10.5px] text-slate-500 mt-0.5">
+                        Tampil di header aplikasi &amp; struk pembayaran.
+                    </p>
+                    <button type="button" onclick="document.getElementById('clinic-logo-file')?.click()"
+                        class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1565C0] hover:text-[#0B2963] transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-up-from-bracket text-[10px]"></i>
+                        <span>Unggah Logo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolom B: Nama Klinik -->
+            <div class="clinic-row-anim" style="animation-delay: 120ms;">
+                <label for="clinic-reg-nama" class="block text-[11.5px] font-extrabold text-[#131D3B] mb-1.5">
+                    Nama Klinik <span class="text-rose-500">*</span>
+                </label>
+                <div class="clinic-field-line flex items-center gap-3 px-3.5 h-12 rounded-2xl bg-white border border-slate-200/90">
+                    <i class="fa-solid fa-hospital text-[#1565C0] text-xs shrink-0"></i>
+                    <input id="clinic-reg-nama" type="text" required
+                        placeholder="Masukkan nama resmi klinik"
+                        class="w-full bg-transparent text-xs font-semibold text-[#131D3B] placeholder:text-slate-400 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Kolom C: Alamat Klinik -->
+            <div class="clinic-row-anim" style="animation-delay: 170ms;">
+                <label for="clinic-reg-alamat" class="block text-[11.5px] font-extrabold text-[#131D3B] mb-1.5">
+                    Alamat Klinik <span class="text-rose-500">*</span>
+                </label>
+                <div class="clinic-field-line flex items-start gap-3 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200/90">
+                    <i class="fa-solid fa-location-dot text-[#1565C0] text-xs mt-1 shrink-0"></i>
+                    <textarea id="clinic-reg-alamat" rows="2" required
+                        placeholder="Jalan, nomor gedung, kecamatan, kota"
+                        class="w-full bg-transparent text-xs font-semibold text-[#131D3B] placeholder:text-slate-400 focus:outline-none resize-none leading-relaxed"></textarea>
+                </div>
+            </div>
+
+            <!-- Kolom D: No. Hp Klinik -->
+            <div class="clinic-row-anim" style="animation-delay: 220ms;">
+                <label for="clinic-reg-hp" class="block text-[11.5px] font-extrabold text-[#131D3B] mb-1.5">
+                    No. Hp Klinik <span class="text-rose-500">*</span>
+                </label>
+                <div class="clinic-field-line flex items-center gap-3 px-3.5 h-12 rounded-2xl bg-white border border-slate-200/90">
+                    <i class="fa-solid fa-phone text-[#1565C0] text-xs shrink-0"></i>
+                    <input id="clinic-reg-hp" type="text" inputmode="tel" required
+                        placeholder="08xxxxxxxxxx"
+                        class="w-full bg-transparent text-xs font-semibold text-[#131D3B] placeholder:text-slate-400 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Kolom E: Nama Pemilik -->
+            <div class="clinic-row-anim" style="animation-delay: 270ms;">
+                <label for="clinic-reg-pemilik" class="block text-[11.5px] font-extrabold text-[#131D3B] mb-1.5">
+                    Nama Pemilik <span class="text-rose-500">*</span>
+                </label>
+                <div class="clinic-field-line flex items-center gap-3 px-3.5 h-12 rounded-2xl bg-white border border-slate-200/90">
+                    <i class="fa-solid fa-user-doctor text-[#1565C0] text-xs shrink-0"></i>
+                    <input id="clinic-reg-pemilik" type="text" required
+                        placeholder="Nama dokter / penanggung jawab"
+                        class="w-full bg-transparent text-xs font-semibold text-[#131D3B] placeholder:text-slate-400 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Tombol Submit -->
+            <div class="clinic-row-anim pt-2 space-y-2" style="animation-delay: 320ms;">
+                <button id="btn-submit-clinic-onboarding" type="submit"
+                    class="clinic-submit-shine w-full h-12 rounded-2xl bg-gradient-to-r from-[#0B2963] via-[#1565C0] to-[#0284C7] hover:brightness-110 active:scale-[0.985] text-white font-extrabold text-xs flex items-center justify-center gap-2.5 shadow-[0_14px_28px_rgba(21,101,192,0.3)] transition cursor-pointer">
+                    <span>Simpan &amp; Masuk ke Beranda</span>
+                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                </button>
+
+                <button type="button" onclick="logoutAkunSession()"
+                    class="w-full py-2 text-[11px] font-bold text-slate-400 hover:text-rose-600 transition cursor-pointer">
+                    Gunakan akun lain
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
         <!-- Main Scrollable Viewport -->
         <main id="main-scroll-area" class="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar pb-7">
             
@@ -495,7 +640,7 @@
                     <div class="flex items-baseline gap-2 mt-0.5">
                         <span id="beranda-total-pasien" class="text-[28px] font-extrabold tracking-tight leading-none">0</span>
                         <span id="total-pasien-growth" class="text-[11.5px] font-bold text-[#4ADE80]">
-                            Realtime
+                            Pasien
                         </span>
                     </div>
                 </div>
@@ -1175,40 +1320,112 @@
     <!-- Body Scrollable -->
     <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-4 space-y-4 text-xs">
 
-        <!-- PANEL 1: PENGATURAN AKUN -->
-        <div id="settings-panel-akun" class="hidden space-y-3.5 tab-view">
-            <div class="bg-white rounded-[22px] p-4 shadow-soft border border-slate-100 space-y-3">
-                <div class="flex items-center gap-3 pb-2 border-b border-slate-100">
-                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80"
-                         onerror="this.src='https://placehold.co/100x100/1565C0/FFFFFF?text=Dr'"
-                         alt="Foto Admin" class="w-12 h-12 rounded-2xl object-cover border border-blue-100">
-                    <div>
-                        <h3 class="text-sm font-extrabold text-[#131D3B]">Informasi Akun Admin</h3>
-                        <p class="text-[11px] text-slate-400">Akses panel admin Klinik Gigi SehatPlus</p>
-                    </div>
-                </div>
-                <div>
-                    <label class="block font-bold text-[#131D3B] mb-1">Nama Lengkap / Dokter</label>
-                    <input id="acc-nama" type="text" value="drg. Nadia Putri"
-                        class="w-full bg-[#F4F8FD] px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold text-[#131D3B] focus:outline-none focus:border-[#1565C0]">
-                </div>
-                <div>
-                    <label class="block font-bold text-[#131D3B] mb-1">Email Admin</label>
-                    <input id="acc-email" type="email" value="admin@sehatplus-dental.id"
-                        class="w-full bg-[#F4F8FD] px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold text-[#131D3B] focus:outline-none focus:border-[#1565C0]">
-                </div>
-                <div>
-                    <label class="block font-bold text-[#131D3B] mb-1">Peran Akses</label>
-                    <input id="acc-role" type="text" value="Super Admin Klinik"
-                        class="w-full bg-[#F4F8FD] px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold text-[#131D3B] focus:outline-none focus:border-[#1565C0]">
-                </div>
-            </div>
+  <!-- PANEL 1: PENGATURAN AKUN (REALTIME SHEET AKUN) -->
+<div id="settings-panel-akun" class="hidden space-y-3.5 tab-view">
+<!-- Hero Profil Modern & Beranimasi -->
+    <div class="acc-card-enter relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B2963] via-[#1565C0] to-[#0284C7] p-4 text-white shadow-lg">
+        <div class="pointer-events-none absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/15 blur-2xl"></div>
 
-            <button type="button" onclick="saveAccountSettings()"
-                class="w-full bg-gradient-to-r from-[#1E73E8] to-[#1565C0] hover:brightness-105 active:scale-[0.99] text-white font-bold text-xs py-3.5 rounded-2xl shadow-blue-glow transition cursor-pointer">
-                Simpan Pengaturan Akun
+        <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+            <span id="acc-sync-badge"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[10px] font-bold">
+                <i class="fa-solid fa-circle-dot text-emerald-300 text-[8px]"></i>
+                <span>InformasiAkun</span>
+            </span>
+            <button type="button" onclick="syncAccountSettingsFromSheet(true)" title="Sinkronkan ulang dari sheet Akun"
+                class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition cursor-pointer">
+                <i id="acc-sync-icon" class="fa-solid fa-rotate text-xs"></i>
             </button>
         </div>
+
+        <div class="relative z-10 flex items-center gap-3.5">
+            <!-- Avatar + Tombol Ikon Edit Foto (Tersimpan ke Kolom E) -->
+            <div class="relative shrink-0">
+                <div onclick="document.getElementById('acc-foto-file')?.click()"
+                    class="w-16 h-16 rounded-2xl bg-white/20 border-2 border-white/75 overflow-hidden flex items-center justify-center cursor-pointer shadow-md group">
+                    <img id="acc-foto-preview"
+                        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80"
+                        onerror="this.src='https://placehold.co/100x100/1565C0/FFFFFF?text=Dr'"
+                        alt="Foto Admin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
+                </div>
+
+                <button type="button" id="btn-edit-acc-foto"
+                    onclick="document.getElementById('acc-foto-file')?.click()"
+                    title="Ubah Foto Profil (Kolom E)"
+                    aria-label="Ubah Foto Profil"
+                    class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-white text-[#1565C0] hover:bg-sky-50 active:scale-90 border-2 border-[#1565C0] shadow-md flex items-center justify-center transition cursor-pointer">
+                    <i id="acc-foto-edit-icon" class="fa-solid fa-camera text-[11px]"></i>
+                </button>
+
+                <input id="acc-foto-file" type="file" accept="image/*" onchange="handleAccountPhotoChange(this)" class="hidden">
+            </div>
+
+            <div class="min-w-0 flex-1">
+                <h3 id="acc-display-name" class="text-[15px] font-black tracking-tight truncate">Memuat akun...</h3>
+                <p id="acc-display-username" class="text-[11px] text-blue-100 font-semibold truncate">@username</p>
+                <p id="acc-last-sync" class="text-[10px] text-sky-200/90 mt-0.5">Menunggu sinkronisasi</p>
+            </div>
+        </div>
+    </div>
+    <!-- Skeleton Saat Sinkronisasi Awal -->
+    <div id="acc-skeleton-box" class="hidden space-y-2.5">
+        <div class="h-11 rounded-2xl acc-skeleton"></div>
+        <div class="h-11 rounded-2xl acc-skeleton"></div>
+        <div class="h-11 rounded-2xl acc-skeleton"></div>
+    </div>
+
+    <!-- Form Informasi Akun (Kolom A-E Sheet Akun) -->
+    <form id="form-account-settings" onsubmit="submitUpdateAccountSettings(event)"
+        class="acc-card-enter bg-white rounded-[22px] p-4 shadow-soft border border-slate-100 space-y-3"
+        style="animation-delay: 70ms;">
+        
+        <div>
+            <label class="block font-bold text-[#131D3B] text-xs mb-1">Username</label>
+            <div class="acc-input-pill flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-100/80 border border-slate-200">
+                <i class="fa-solid fa-at text-slate-400 text-xs shrink-0"></i>
+                <input id="acc-username" type="text" readonly
+                    class="w-full bg-transparent text-xs font-bold text-slate-500 focus:outline-none cursor-not-allowed"
+                    placeholder="Username">
+            </div>
+        </div>
+
+        <div>
+            <label class="block font-bold text-[#131D3B] text-xs mb-1">Nama </label>
+            <div class="acc-input-pill flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border border-slate-200">
+                <i class="fa-solid fa-user text-[#1565C0] text-xs shrink-0"></i>
+                <input id="acc-nama" type="text" required
+                    class="w-full bg-transparent text-xs font-semibold text-[#131D3B] focus:outline-none"
+                    placeholder="Nama Lengkap">
+            </div>
+        </div>
+
+        <div>
+            <label class="block font-bold text-[#131D3B] text-xs mb-1">Email Admin</label>
+            <div class="acc-input-pill flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border border-slate-200">
+                <i class="fa-solid fa-envelope text-[#1565C0] text-xs shrink-0"></i>
+                <input id="acc-email" type="email" required
+                    class="w-full bg-transparent text-xs font-semibold text-[#131D3B] focus:outline-none"
+                    placeholder="Email">
+            </div>
+        </div>
+
+        <div>
+            <label class="block font-bold text-[#131D3B] text-xs mb-1">No. Hp</label>
+            <div class="acc-input-pill flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border border-slate-200">
+                <i class="fa-solid fa-phone text-[#1565C0] text-xs shrink-0"></i>
+                <input id="acc-hp" type="tel" required
+                    class="w-full bg-transparent text-xs font-semibold text-[#131D3B] focus:outline-none"
+                    placeholder="No. Hp">
+            </div>
+        </div>
+
+        <button id="btn-save-account-settings" type="submit"
+            class="w-full bg-gradient-to-r from-[#1E73E8] to-[#1565C0] hover:brightness-105 active:scale-[0.99] text-white font-bold text-xs py-3.5 rounded-2xl shadow-blue-glow flex items-center justify-center gap-2 transition cursor-pointer mt-1">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Pengaturan Akun</span>
+        </button>
+    </form>
+</div>
 
         <!-- PANEL 2: PENGATURAN PROFIL KLINIK -->
         <div id="settings-panel-profil" class="hidden space-y-3.5 tab-view">
@@ -2648,18 +2865,23 @@
 </div>
 
 
-<!-- ==================== MODAL POP-UP DAFTAR LAYANAN KLINIK ==================== -->
+<!-- ==================== BOTTOM SHEET: DAFTAR LAYANAN KLINIK ==================== -->
 <div id="services-modal-backdrop" onclick="closeServicesModal()"
-    class="services-modal-backdrop fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-2.5 sm:p-5">
-    <div onclick="event.stopPropagation()"
-        class="services-modal-card w-full max-w-md h-[92vh] max-h-[94vh] sm:h-[88vh] sm:max-h-[90vh] rounded-[26px] bg-white shadow-2xl border border-slate-100 flex flex-col overflow-hidden">
+    class="services-modal-backdrop fixed inset-0 z-[90] bg-slate-900/55 backdrop-blur-[2px] flex items-end justify-center">
+    <div id="services-modal-sheet" onclick="event.stopPropagation()"
+        class="services-modal-card w-full max-w-[430px] h-[84vh] max-h-[86vh] rounded-t-[28px] bg-white shadow-2xl border-t border-slate-100 flex flex-col overflow-hidden">
 
-        <!-- Header Modal -->
-        <div class="px-5 pt-4 pb-3.5 bg-gradient-to-r from-[#1565C0] via-[#1868D6] to-[#0284C7] text-white flex items-center justify-between gap-3 shrink-0">
+        <!-- Drag Handle -->
+        <div class="pt-3 pb-1.5 bg-gradient-to-r from-[#1565C0] via-[#1868D6] to-[#0284C7] flex justify-center shrink-0">
+            <span class="w-11 h-1.5 rounded-full bg-white/45"></span>
+        </div>
+
+        <!-- Header Bottom Sheet -->
+        <div class="px-5 pb-3.5 bg-gradient-to-r from-[#1565C0] via-[#1868D6] to-[#0284C7] text-white flex items-center justify-between gap-3 shrink-0">
             <div class="min-w-0">
                 <h3 class="text-sm font-extrabold tracking-tight">Daftar Layanan Klinik</h3>
                 <p id="services-modal-subtitle" class="text-[11px] text-blue-100 truncate mt-0.5">
-                    
+                    Sinkronisasi layanan &amp; tarif realtime
                 </p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -2683,14 +2905,6 @@
         <!-- Daftar Layanan Realtime (Kolom J) -->
         <div id="services-modal-list" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-4 space-y-2.5 text-xs">
             <div class="text-center py-6 text-slate-400">Memuat daftar layanan...</div>
-        </div>
-
-        <!-- Footer -->
-        <div class="px-5 py-3 bg-white border-t border-slate-100 shrink-0">
-            <button type="button" onclick="closeServicesModal()"
-                class="w-full py-2.5 rounded-2xl bg-[#EBF3FE] hover:bg-[#DCEAFE] active:scale-[0.99] text-[#1565C0] font-extrabold text-xs transition cursor-pointer">
-                Tutup
-            </button>
         </div>
     </div>
 </div>
@@ -5948,7 +6162,53 @@ function normalizeMedicalRecordRows(rawData, targetId = '') {
         .reverse();
 }
 
-function renderMedicalRecordHistoryList() {
+const MR_HISTORY_PAGE_SIZE = 10;
+
+let mrHistoryVisibleCount = MR_HISTORY_PAGE_SIZE;
+let mrHistoryLastSignature = '';
+let mrHistoryScrollBound = false;
+
+function getMrHistoryScrollHost_() {
+    const listEl = document.getElementById('mr-history-list');
+    if (!listEl) return null;
+    
+    // Cari wadah scroll terdekat (modal/drawer detail pasien atau #main-scroll-area)
+    let el = listEl.parentElement;
+    while (el && el !== document.body) {
+        const style = window.getComputedStyle(el);
+        const overflowY = style.overflowY;
+        if ((overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > 0) {
+            return el;
+        }
+        el = el.parentElement;
+    }
+    return document.getElementById('main-scroll-area') || listEl.parentElement;
+}
+
+function bindMrHistoryInfiniteScroll_() {
+    if (mrHistoryScrollBound) return;
+    const host = getMrHistoryScrollHost_();
+    if (!host) return;
+    
+    mrHistoryScrollBound = true;
+    host.addEventListener('scroll', () => {
+        const listEl = document.getElementById('mr-history-list');
+        if (!listEl || listEl.offsetParent === null) return;
+        
+        const records = Array.isArray(currentPatientMedicalRecords) ? currentPatientMedicalRecords : [];
+        if (mrHistoryVisibleCount >= records.length) return;
+        
+        const nearBottom = host.scrollTop + host.clientHeight >= host.scrollHeight - 140;
+        if (nearBottom) {
+            mrHistoryVisibleCount = Math.min(records.length, mrHistoryVisibleCount + MR_HISTORY_PAGE_SIZE);
+            renderMedicalRecordHistoryList(false);
+        }
+    }, { passive: true });
+}
+
+function renderMedicalRecordHistoryList(resetLimit = null) {
+    bindMrHistoryInfiniteScroll_();
+    
     const listEl = document.getElementById('mr-history-list');
     const countEl = document.getElementById('mr-history-count');
     if (!listEl) return;
@@ -5957,6 +6217,8 @@ function renderMedicalRecordHistoryList() {
     if (countEl) countEl.textContent = `${records.length} Riwayat`;
     
     if (records.length === 0) {
+        mrHistoryVisibleCount = MR_HISTORY_PAGE_SIZE;
+        mrHistoryLastSignature = '';
         listEl.innerHTML = `
             <div class="rounded-2xl bg-white border border-slate-100 p-6 text-center text-xs text-slate-400 shadow-soft">
                 Belum ada riwayat rekam medis untuk pasien ini. Klik tombol <strong class="text-emerald-600">+ Tambah Riwayat</strong> di atas.
@@ -5965,14 +6227,29 @@ function renderMedicalRecordHistoryList() {
         return;
     }
     
-    listEl.innerHTML = records.map((rec, idx) => {
+    // Reset ke 10 jika daftar pasien/rekam medis berganti
+    const firstKey = records[0]?.id || records[0]?.tanggal || '';
+    const lastKey = records[records.length - 1]?.id || records[records.length - 1]?.tanggal || '';
+    const sig = `${records.length}|${firstKey}|${lastKey}`;
+    
+    const shouldReset = resetLimit !== null ? resetLimit : (sig !== mrHistoryLastSignature);
+    mrHistoryLastSignature = sig;
+    
+    if (shouldReset) {
+        mrHistoryVisibleCount = MR_HISTORY_PAGE_SIZE;
+    }
+    
+    const visibleCount = Math.min(records.length, mrHistoryVisibleCount);
+    const hasMore = visibleCount < records.length;
+    
+    const cardsHtml = records.slice(0, visibleCount).map((rec, idx) => {
         // Hitung nomor urut murni berdasarkan jumlah data (1 s/d N, bukan rowIndex sheet)
         const nomor = records.length - idx;
         const tanggalText = rec.tanggal || '-';
         
         return `
             <div onclick="openMedicalRecordDetailPopup(${idx})"
-                style="animation-delay: ${Math.min(idx * 45, 220)}ms;"
+                style="animation-delay: ${Math.min((idx % MR_HISTORY_PAGE_SIZE) * 45, 220)}ms;"
                 class="mr-list-card bg-white hover:bg-[#F8FBFF] active:scale-[0.99] rounded-[20px] p-3.5 shadow-soft border border-slate-100 flex items-center justify-between gap-3 cursor-pointer transition group">
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#1E88E5] to-[#0D47A1] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
@@ -6002,6 +6279,16 @@ function renderMedicalRecordHistoryList() {
             </div>
         `;
     }).join('');
+    
+    const footerHtml = hasMore ?
+        `<div class="py-2.5 text-center text-[11px] font-semibold text-slate-400">
+               Menampilkan ${visibleCount} dari ${records.length} riwayat • Scroll untuk memuat 10 lagi
+           </div>` :
+        `<div class="py-2 text-center text-[11px] font-semibold text-slate-400">
+               Menampilkan semua ${records.length} riwayat
+           </div>`;
+    
+    listEl.innerHTML = cardsHtml + footerHtml;
 }
 
 function renderMedicalRecordLoadingCards(count = 3) {
@@ -8037,38 +8324,121 @@ function normalizeBerobatHistoryRows(rawData) {
     return mapped.reverse();
 }
 
+const PAYMENT_HISTORY_CACHE_KEY = 'sehatplus_payment_history_cache_v1';
+const PAYMENT_HISTORY_PAGE_SIZE = 10;
+
+let paymentHistoryVisibleCount = PAYMENT_HISTORY_PAGE_SIZE;
+let paymentHistoryLastQuery = '';
+let paymentHistoryScrollBound = false;
+
+function readPaymentHistoryCache_() {
+    try {
+        const raw = localStorage.getItem(PAYMENT_HISTORY_CACHE_KEY) || sessionStorage.getItem(PAYMENT_HISTORY_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+        return [];
+    }
+}
+
+function writePaymentHistoryCache_(list) {
+    try {
+        localStorage.setItem(PAYMENT_HISTORY_CACHE_KEY, JSON.stringify((list || []).slice(0, 300)));
+    } catch (_) {
+        try {
+            sessionStorage.setItem(PAYMENT_HISTORY_CACHE_KEY, JSON.stringify((list || []).slice(0, 150)));
+        } catch (_) {}
+    }
+}
+
+function bindPaymentHistoryInfiniteScroll_() {
+    if (paymentHistoryScrollBound) return;
+    const scrollHost =
+        document.getElementById('main-scroll-area') ||
+        document.getElementById('view-riwayat') ||
+        document.getElementById('riwayat-payment-list')?.parentElement;
+    if (!scrollHost) return;
+    
+    paymentHistoryScrollBound = true;
+    scrollHost.addEventListener('scroll', () => {
+        const listEl = document.getElementById('riwayat-payment-list');
+        if (!listEl || listEl.offsetParent === null) return;
+        
+        const nearBottom = scrollHost.scrollTop + scrollHost.clientHeight >= scrollHost.scrollHeight - 140;
+        if (nearBottom) {
+            loadMorePaymentHistoryBatch_();
+        }
+    }, { passive: true });
+}
+
+function loadMorePaymentHistoryBatch_() {
+    const query = document.getElementById('riwayat-search-input')?.value || '';
+    const q = String(query).trim().toLowerCase();
+    const totalFiltered = !q ?
+        paymentHistoryList.length :
+        paymentHistoryList.filter(item =>
+            item.nama.toLowerCase().includes(q) ||
+            item.tanggalDisplay.toLowerCase().includes(q) ||
+            item.noId.toLowerCase().includes(q)
+        ).length;
+    
+    if (paymentHistoryVisibleCount >= totalFiltered) return;
+    paymentHistoryVisibleCount = Math.min(totalFiltered, paymentHistoryVisibleCount + PAYMENT_HISTORY_PAGE_SIZE);
+    renderPaymentHistoryList(query, false);
+}
+
 async function syncPaymentHistoryFromSheet(showLoading = false) {
-    if (isSyncingPaymentHistory) return;
-    isSyncingPaymentHistory = true;
+    bindPaymentHistoryInfiniteScroll_();
     
     const loaderEl = document.getElementById('riwayat-loading');
     const listEl = document.getElementById('riwayat-payment-list');
-    if (showLoading && loaderEl && listEl) {
-        loaderEl.classList.remove('hidden');
-        listEl.classList.add('hidden');
+    // Selalu sembunyikan animasi loading & tampilkan list langsung
+    if (loaderEl) loaderEl.classList.add('hidden');
+    if (listEl) listEl.classList.remove('hidden');
+    
+    // Hydrate instan dari cache jika memori masih kosong
+    if (!Array.isArray(paymentHistoryList) || paymentHistoryList.length === 0) {
+        const cached = readPaymentHistoryCache_();
+        if (cached.length > 0) {
+            paymentHistoryList = cached;
+            renderPaymentHistoryList(document.getElementById('riwayat-search-input')?.value || '', true);
+        }
     }
+    
+    if (isSyncingPaymentHistory) return;
+    isSyncingPaymentHistory = true;
     
     try {
         const url = `${APPS_SCRIPT_URL}${APPS_SCRIPT_URL.includes('?') ? '&' : '?'}sheet=Berobat&action=getBerobat&todayOnly=false&_t=${Date.now()}`;
         const res = await fetch(url);
         const data = await res.json();
         paymentHistoryList = normalizeBerobatHistoryRows(data);
+        writePaymentHistoryCache_(paymentHistoryList);
     } catch (err) {
         console.warn('Gagal memuat riwayat Berobat:', err);
     } finally {
         if (loaderEl) loaderEl.classList.add('hidden');
         if (listEl) listEl.classList.remove('hidden');
-        renderPaymentHistoryList(document.getElementById('riwayat-search-input')?.value || '');
+        renderPaymentHistoryList(document.getElementById('riwayat-search-input')?.value || '', false);
         isSyncingPaymentHistory = false;
     }
 }
 
-function renderPaymentHistoryList(query = '') {
+function renderPaymentHistoryList(query = '', resetLimit = null) {
+    bindPaymentHistoryInfiniteScroll_();
+    
     const listEl = document.getElementById('riwayat-payment-list');
     const subEl = document.getElementById('riwayat-subtitle');
     if (!listEl) return;
     
     const q = String(query || '').trim().toLowerCase();
+    const shouldReset = resetLimit !== null ? resetLimit : (q !== paymentHistoryLastQuery);
+    paymentHistoryLastQuery = q;
+    
+    if (shouldReset) {
+        paymentHistoryVisibleCount = PAYMENT_HISTORY_PAGE_SIZE;
+    }
+    
     const filtered = !q ?
         paymentHistoryList :
         paymentHistoryList.filter(item =>
@@ -8090,9 +8460,12 @@ function renderPaymentHistoryList(query = '') {
         return;
     }
     
-    listEl.innerHTML = filtered.map((item, idx) => `
+    const visibleItems = filtered.slice(0, paymentHistoryVisibleCount);
+    const hasMore = paymentHistoryVisibleCount < filtered.length;
+    
+    const cardsHtml = visibleItems.map((item, idx) => `
         <div onclick="openReceiptFromHistory(${item.index})"
-            style="animation-delay: ${Math.min(idx * 40, 240)}ms;"
+            style="animation-delay: ${Math.min((idx % PAYMENT_HISTORY_PAGE_SIZE) * 35, 240)}ms;"
             class="history-payment-card bg-white hover:bg-[#F8FBFF] rounded-[20px] p-3.5 shadow-soft border border-slate-100 flex items-center justify-between gap-3 cursor-pointer group">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#EBF3FE] to-[#DCEAFE] text-[#1565C0] flex items-center justify-center shrink-0">
@@ -8120,7 +8493,39 @@ function renderPaymentHistoryList(query = '') {
             </div>
         </div>
     `).join('');
+    
+    const footerHtml = hasMore ?
+        `<div class="py-3 text-center text-[11px] font-semibold text-slate-400">
+               Menampilkan ${visibleItems.length} dari ${filtered.length} transaksi • Scroll untuk memuat 10 lagi
+           </div>` :
+        `<div class="py-3 text-center text-[11px] font-semibold text-slate-400">
+               Menampilkan semua ${filtered.length} transaksi
+           </div>`;
+    
+    listEl.innerHTML = cardsHtml + footerHtml;
 }
+
+// Pre-render instan dari cache begitu DOM siap agar tidak kosong saat pertama buka tab Riwayat
+(() => {
+    const bootRenderRiwayat = () => {
+        bindPaymentHistoryInfiniteScroll_();
+        const cached = readPaymentHistoryCache_();
+        if (cached.length > 0 && (!Array.isArray(paymentHistoryList) || paymentHistoryList.length === 0)) {
+            paymentHistoryList = cached;
+            const loaderEl = document.getElementById('riwayat-loading');
+            const listEl = document.getElementById('riwayat-payment-list');
+            if (loaderEl) loaderEl.classList.add('hidden');
+            if (listEl) listEl.classList.remove('hidden');
+            renderPaymentHistoryList('', true);
+        }
+    };
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootRenderRiwayat, { once: true });
+    } else {
+        bootRenderRiwayat();
+    }
+})();
 
 function openReceiptFromHistory(itemIndex) {
     const rec = paymentHistoryList.find(it => it.index === itemIndex);
@@ -9524,6 +9929,297 @@ function renderBerandaPopularServices() {
             </div>
         `;
     }).join('');
+}
+
+// halaman pengaturan akun
+
+let accountDraftPhotoBase64 = '';
+let isSyncingAccountSettings = false;
+let accountAutoSyncTimer = null;
+
+function normalizePhoneKeepZero_(rawValue) {
+    let phone = String(rawValue ?? '').trim();
+    if (!phone) return '';
+    
+    // Hapus apostrof pembuka teks Google Sheets atau spasi/simbol non-digit kecuali '+'
+    phone = phone.replace(/^'+/, '').replace(/[^\d+]/g, '');
+    
+    // Jika format internasional 628xxx -> ubah ke 08xxx; jika +628xxx -> 08xxx
+    if (phone.startsWith('+62')) {
+        phone = '0' + phone.slice(3);
+    } else if (phone.startsWith('62')) {
+        phone = '0' + phone.slice(2);
+    }
+    
+    // Jika diawali angka 8 (akibat terpotong format numeric Sheets), kembalikan 0 di depan
+    if (/^8\d{6,14}$/.test(phone)) {
+        phone = '0' + phone;
+    }
+    
+    return phone;
+}
+
+function renderAccountSettingsForm_(user) {
+  if (!user) return;
+  const username = String(user.username || '').trim();
+  const email = String(user.email || '').trim();
+  const nama = String(user.nama || '').trim();
+  const noHp = normalizePhoneKeepZero_(user.noHp ?? user.no_hp ?? user['No. Hp'] ?? '');
+  const foto = String(user.foto || '').trim();
+
+  const nameDisplay = document.getElementById('acc-display-name');
+  const userDisplay = document.getElementById('acc-display-username');
+  const uInput = document.getElementById('acc-username');
+  const nInput = document.getElementById('acc-nama');
+  const eInput = document.getElementById('acc-email');
+  const hInput = document.getElementById('acc-hp');
+  const preview = document.getElementById('acc-foto-preview');
+
+  if (nameDisplay) nameDisplay.textContent = nama || username || 'Pengguna Klinik';
+  if (userDisplay) userDisplay.textContent = username ? `@${username}` : '@akun';
+  if (uInput) uInput.value = username;
+  if (nInput) nInput.value = nama;
+  if (eInput) eInput.value = email;
+  if (hInput) {
+    hInput.type = 'text'; // cegah browser/autofill memperlakukan sebagai angka
+    hInput.value = noHp;
+  }
+
+  const activeFoto = accountDraftPhotoBase64 || foto;
+  if (preview && activeFoto) {
+    preview.src = activeFoto;
+  }
+}
+
+async function persistAccountPayloadToSheet_(overrideFields = {}, options = {}) {
+  const { silentSuccess = false } = options;
+  const session = typeof readAuthSession === 'function' ? readAuthSession() : null;
+  const username = document.getElementById('acc-username')?.value.trim() || session?.user?.username || '';
+  if (!username) throw new Error('Username akun tidak ditemukan');
+
+  const rawHp = overrideFields.noHp ?? (document.getElementById('acc-hp')?.value || session?.user?.noHp || '');
+  const cleanHp = normalizePhoneKeepZero_(rawHp);
+
+  const payload = {
+    route: 'admin',
+    sheet: 'Akun',
+    action: 'updateAkun',
+    username,
+    nama: overrideFields.nama ?? (document.getElementById('acc-nama')?.value.trim() || session?.user?.nama || ''),
+    email: overrideFields.email ?? (document.getElementById('acc-email')?.value.trim() || session?.user?.email || ''),
+    noHp: cleanHp,
+    no_hp: cleanHp,
+    foto: overrideFields.foto ?? (accountDraftPhotoBase64 || session?.user?.foto || '')
+  };
+
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!data?.success) throw new Error(data?.message || 'Gagal memperbarui akun');
+
+  accountDraftPhotoBase64 = '';
+  const nextUser = {
+    ...(session?.user || {}),
+    ...(data.user || payload),
+    noHp: normalizePhoneKeepZero_(data.user?.noHp ?? data.user?.no_hp ?? cleanHp)
+  };
+
+  if (typeof saveAuthSession === 'function') {
+    saveAuthSession({ token: session?.token || '', user: nextUser }, true);
+  }
+  if (typeof applyAuthenticatedUser === 'function') {
+    applyAuthenticatedUser(nextUser);
+  }
+  renderAccountSettingsForm_(nextUser);
+
+  const lastSyncEl = document.getElementById('acc-last-sync');
+  if (lastSyncEl) {
+    const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    lastSyncEl.textContent = `Tersimpan pukul ${jam}`;
+  }
+
+  if (!silentSuccess && typeof showToast === 'function') {
+    showToast(
+      options.successMessage || 'Profil akun tersimpan ke sheet Akun ✓',
+      { type: 'success', title: 'Pengaturan Akun' }
+    );
+  }
+
+  return nextUser;
+}
+
+function handleAccountPhotoChange(inputEl) {
+  const file = inputEl?.files?.[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = async () => {
+      const canvas = document.createElement('canvas');
+      const maxSize = 200;
+      const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      accountDraftPhotoBase64 = canvas.toDataURL('image/jpeg', 0.68);
+      const currentSession = typeof readAuthSession === 'function' ? readAuthSession() : null;
+      renderAccountSettingsForm_({
+        ...(currentSession?.user || {}),
+        username: document.getElementById('acc-username')?.value || '',
+        nama: document.getElementById('acc-nama')?.value || '',
+        email: document.getElementById('acc-email')?.value || '',
+        noHp: document.getElementById('acc-hp')?.value || '',
+        foto: accountDraftPhotoBase64
+      });
+
+      // Simpan foto langsung ke Kolom E sheet Akun
+      const editBtn = document.getElementById('btn-edit-acc-foto');
+      const editIcon = document.getElementById('acc-foto-edit-icon');
+      if (editBtn) editBtn.disabled = true;
+      if (editIcon) editIcon.className = 'fa-solid fa-spinner fa-spin text-[11px]';
+
+      try {
+        await persistAccountPayloadToSheet_(
+          { foto: accountDraftPhotoBase64 },
+          { successMessage: 'Foto profil tersimpan ke Kolom E sheet Akun ✓' }
+        );
+      } catch (err) {
+        if (typeof showToast === 'function') {
+          showToast(err.message || 'Gagal menyimpan foto profil', { type: 'warning', title: 'Foto Profil' });
+        }
+      } finally {
+        if (editBtn) editBtn.disabled = false;
+        if (editIcon) editIcon.className = 'fa-solid fa-camera text-[11px]';
+        inputEl.value = '';
+      }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function syncAccountSettingsFromSheet(showToastFeedback = false) {
+  if (isSyncingAccountSettings) return;
+  const session = typeof readAuthSession === 'function' ? readAuthSession() : null;
+  const username = session?.user?.username || document.getElementById('acc-username')?.value || '';
+  if (!username) return;
+
+  isSyncingAccountSettings = true;
+  const icon = document.getElementById('acc-sync-icon');
+  const skeleton = document.getElementById('acc-skeleton-box');
+  const lastSyncEl = document.getElementById('acc-last-sync');
+
+  icon?.classList.add('fa-spin');
+  if (showToastFeedback) skeleton?.classList.remove('hidden');
+  renderAccountSettingsForm_(session?.user);
+
+  try {
+    const url = `${APPS_SCRIPT_URL}${APPS_SCRIPT_URL.includes('?') ? '&' : '?'}route=admin&sheet=Akun&action=getAkun&username=${encodeURIComponent(username)}&_t=${Date.now()}`;
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if (data?.success && data.account) {
+      accountDraftPhotoBase64 = '';
+      const mergedUser = { ...session.user, ...data.account };
+      if (typeof saveAuthSession === 'function') {
+        saveAuthSession({ token: session.token, user: mergedUser }, true);
+      }
+      if (typeof applyAuthenticatedUser === 'function') {
+        applyAuthenticatedUser(mergedUser);
+      }
+      renderAccountSettingsForm_(mergedUser);
+      if (lastSyncEl) {
+        const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        lastSyncEl.textContent = `Tersinkronisasi pukul ${jam}`;
+      }
+      if (showToastFeedback && typeof showToast === 'function') {
+        showToast('Data akun diperbarui dari sheet Akun', { type: 'success', title: 'Sinkron Akun' });
+      }
+    }
+  } catch (err) {
+    console.warn('Gagal sinkronisasi pengaturan akun:', err);
+    if (showToastFeedback && typeof showToast === 'function') {
+      showToast('Gagal memuat data realtime akun', { type: 'warning', title: 'Sinkron Akun' });
+    }
+  } finally {
+    isSyncingAccountSettings = false;
+    icon?.classList.remove('fa-spin');
+    skeleton?.classList.add('hidden');
+  }
+}
+
+async function submitUpdateAccountSettings(event) {
+  if (event && typeof event.preventDefault === 'function') event.preventDefault();
+  const btn = document.getElementById('btn-save-account-settings');
+  const origHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan...</span>';
+  }
+
+  try {
+    await persistAccountPayloadToSheet_({}, {
+      successMessage: 'Profil akun tersimpan ke sheet Akun ✓'
+    });
+  } catch (err) {
+    if (typeof showToast === 'function') {
+      showToast(err.message || 'Gagal menyimpan perubahan', { type: 'warning', title: 'Pengaturan Akun' });
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+    }
+  }
+}
+
+// Alias untuk kompatibilitas pemanggilan lama
+function saveAccountSettings() {
+  return submitUpdateAccountSettings();
+}
+
+// Polling ringan saat panel Pengaturan Akun terbuka agar tetap realtime
+(() => {
+  if (accountAutoSyncTimer) clearInterval(accountAutoSyncTimer);
+  accountAutoSyncTimer = setInterval(() => {
+    const panel = document.getElementById('settings-panel-akun');
+    if (panel && !panel.classList.contains('hidden') && panel.offsetParent !== null) {
+      syncAccountSettingsFromSheet(false);
+    }
+  }, 30000);
+})();
+
+// Pre-render instan saat halaman di-refresh sebelum fetch sheet Akun selesai
+(() => {
+    const bootRenderAccount = () => {
+        const session = window.__SEHATPLUS_BOOT_SESSION__ || (typeof readAuthSession === 'function' ? readAuthSession() : null);
+        if (session && session.user && typeof renderAccountSettingsForm_ === 'function') {
+            renderAccountSettingsForm_(session.user);
+        }
+    };
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootRenderAccount, { once: true });
+    } else {
+        bootRenderAccount();
+    }
+})();
+
+// Panggil fungsi ini di handler klik menu/tab Pengaturan Akun Anda
+function openAccountSettingsPanel() {
+    const session = typeof readAuthSession === 'function' ? readAuthSession() : null;
+    if (session?.user && typeof renderAccountSettingsForm_ === 'function') {
+        renderAccountSettingsForm_(session.user);
+    }
+    if (typeof syncAccountSettingsFromSheet === 'function') {
+        syncAccountSettingsFromSheet(false);
+    }
 }
 
     </script>
