@@ -1,0 +1,969 @@
+html, body {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overflow-x: clip;
+    background-color: #E2E8F0;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#app-shell {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-x: clip !important;
+    box-shadow: none !important;
+}
+
+#main-scroll-area {
+    overflow-x: clip !important;
+    box-shadow: none !important;
+}
+
+@media (min-width: 640px) {
+    #app-shell {
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
+        max-height: calc(100dvh - 24px);
+        box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.14) !important;
+    }
+}
+
+.bottom-nav-safe {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.sticky-submit-safe {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.tab-view {
+    animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-x: clip;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(1deg); }
+}
+.animate-float {
+    animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Animasi Shimmer Loading Pasien */
+@keyframes shimmerSweep {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+    background: linear-gradient(90deg, #EAF1FC 25%, #F7FAFF 50%, #EAF1FC 75%);
+    background-size: 200% 100%;
+    animation: shimmerSweep 1.4s ease-in-out infinite;
+}
+
+.sliding-indicator-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #38BDF8 0%, #1565C0 50%, #38BDF8 100%);
+    box-shadow: 0 0 11px rgba(21, 101, 192, 0.8), 0 1px 5px rgba(56, 189, 248, 0.9);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    will-change: transform;
+    z-index: 25;
+    pointer-events: none;
+}
+
+.sliding-flashlight-cone {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 56px;
+    height: 48px;
+    pointer-events: none;
+    clip-path: polygon(24% 0%, 76% 0%, 100% 100%, 0% 100%);
+    background: linear-gradient(
+        180deg,
+        rgba(21, 101, 192, 0.34) 0%,
+        rgba(56, 189, 248, 0.15) 55%,
+        rgba(56, 189, 248, 0) 100%
+    );
+    filter: blur(1.5px);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    will-change: transform;
+    z-index: 15;
+}
+
+/* ==================== DRAWER KANAN (BEBAS BAYANGAN SAAT TERTUTUP) ==================== */
+#patient-sidebar-backdrop,
+#patient-detail-backdrop,
+#medical-record-backdrop,
+.settings-sub-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+}
+#patient-sidebar-backdrop.is-open,
+#patient-detail-backdrop.is-open,
+#medical-record-backdrop.is-open,
+.settings-sub-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#patient-sidebar-drawer,
+#patient-detail-drawer,
+#medical-record-drawer,
+.settings-sub-drawer {
+    transform: translate3d(100%, 0, 0);
+    visibility: hidden;
+    box-shadow: none !important;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.38s ease,
+                box-shadow 0.38s ease;
+    will-change: transform;
+}
+#patient-sidebar-drawer.is-open,
+#patient-detail-drawer.is-open,
+#medical-record-drawer.is-open,
+.settings-sub-drawer.is-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    box-shadow: -12px 0 32px rgba(15, 23, 42, 0.14) !important;
+}
+
+.custom-dropdown-menu {
+    animation: dropdownPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes dropdownPop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes scannerRingPulse {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.65;
+    }
+    70% {
+        transform: scale(1.24);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.24);
+        opacity: 0;
+    }
+}
+
+.scanner-pulse-ring {
+    animation: scannerRingPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes scanLaser {
+    0%, 100% {
+        transform: translateY(8px);
+        opacity: 0.75;
+    }
+    50% {
+        transform: translateY(144px);
+        opacity: 1;
+    }
+}
+
+.scan-laser-line {
+    animation: scanLaser 2.2s ease-in-out infinite;
+}
+
+.tooltip-arrow::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #1565C0 transparent transparent transparent;
+}
+
+.receipt-btn-loading {
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+@keyframes scanCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.visit-card-item {
+    animation: scanCardEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.visit-card-item:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+.visit-card-item:active {
+    transform: scale(0.985);
+}
+
+#qr-scanner-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(440px, calc(100vw - 2rem));
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, calc(-50% + 14px)) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.28s ease;
+}
+
+#qr-scanner-popup.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+@keyframes detailCardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.detail-stagger-card {
+    opacity: 0;
+}
+#patient-detail-drawer.is-open .detail-stagger-card {
+    animation: detailCardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Pop-up Form Tambah / Edit Riwayat Rekam Medis */
+#mr-form-popup-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+}
+#mr-form-popup-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#mr-form-popup {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, calc(-50% + 18px)) scale(0.96);
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.3s ease;
+}
+#mr-form-popup.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Pop-up Detail Riwayat Rekam Medis */
+#mr-detail-popup-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+}
+#mr-detail-popup-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#mr-detail-popup {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, calc(-50% + 18px)) scale(0.96);
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.3s ease;
+}
+#mr-detail-popup.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+@keyframes mrCardPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.mr-list-card {
+    animation: mrCardPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Floating Global Payment Reminder Pill (Bottom Above Navbar) */
+#floating-payment-banner {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 5.25rem);
+    transform: translate(-50%, 140%) scale(0.94);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, visibility 0.32s ease;
+}
+#floating-payment-banner.is-visible {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+@keyframes paymentPulseRing {
+    0%, 100% { box-shadow: 0 14px 34px -6px rgba(245, 158, 11, 0.45), 0 0 0 0 rgba(251, 191, 36, 0.45); }
+    50% { box-shadow: 0 18px 40px -4px rgba(245, 158, 11, 0.6), 0 0 0 8px rgba(251, 191, 36, 0); }
+}
+.payment-banner-glow {
+    animation: paymentPulseRing 2.6s infinite ease-in-out;
+}
+
+/* Halaman Pembayaran Overlay */
+#payment-page-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+#payment-page-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#payment-page-sheet {
+    transform: translateY(100%) scale(0.98);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, visibility 0.28s ease;
+}
+#payment-page-sheet.is-open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+    #payment-page-sheet {
+        transform: translate(-50%, -44%) scale(0.94);
+    }
+    #payment-page-sheet.is-open {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Custom Multi-Select Dropdown (Tanpa Native Select) */
+.custom-ms-panel {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    overflow: hidden;
+    transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.22s ease,
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.custom-ms-panel.is-open {
+    max-height: 250px;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.custom-ms-chevron {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.custom-ms-trigger[aria-expanded="true"] .custom-ms-chevron {
+    transform: rotate(180deg);
+}
+@keyframes pricePop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.09); color: #059669; }
+    100% { transform: scale(1); }
+}
+.animate-price-pop {
+    animation: pricePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Halaman Struk Pembayaran */
+#receipt-page-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+#receipt-page-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+#receipt-page-modal {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translate(-50%, -45%) scale(0.95);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.25s ease,
+                visibility 0.25s ease;
+}
+#receipt-page-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.thermal-paper {
+    background: #FFFFFF;
+    color: #111827;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.thermal-dash {
+    border-top: 1.5px dashed #374151;
+}
+
+@media print {
+    @page {
+        size: 58mm 30mm;
+        margin: 0;
+    }
+    html, body {
+        width: 58mm !important;
+        height: 30mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+    body > *:not(#receipt-page-modal) {
+        display: none !important;
+    }
+    #receipt-page-backdrop,
+    .no-print {
+        display: none !important;
+    }
+    #receipt-page-modal {
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        width: 58mm !important;
+        height: 30mm !important;
+        max-width: 58mm !important;
+        max-height: 30mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+    #receipt-print-area {
+        width: 58mm !important;
+        height: 30mm !important;
+        max-width: 58mm !important;
+        max-height: 30mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Animasi Load List Card (Skeleton & Staggered Card Entrance) */
+@keyframes mrCardShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes mrCardEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.mr-skeleton-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 14px;
+    border: 1px solid #F1F5F9;
+    box-shadow: 0 6px 20px rgba(19, 29, 59, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mr-skeleton-line,
+.mr-skeleton-circle {
+    background: linear-gradient(90deg, #E2E8F0 25%, #F8FAFC 50%, #E2E8F0 75%);
+    background-size: 200% 100%;
+    animation: mrCardShimmer 1.35s ease-in-out infinite;
+}
+
+.mr-skeleton-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.mr-skeleton-line {
+    height: 11px;
+    border-radius: 8px;
+}
+
+.mr-list-card {
+    animation: mrCardEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.settings-menu-card {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.24s ease,
+                border-color 0.24s ease;
+}
+.settings-menu-card:hover {
+    transform: translateY(-2px);
+}
+.settings-menu-card:active {
+    transform: scale(0.985);
+}
+
+@keyframes historyCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.history-payment-card {
+    animation: historyCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+}
+.history-payment-card:hover {
+    transform: translateY(-2px);
+    border-color: #93C5FD;
+}
+.history-payment-card:active {
+    transform: scale(0.985);
+}
+
+/* ==================== FILTER POP-UP LAPORAN KLINIK ==================== */
+@keyframes reportFilterPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.report-filter-popover {
+    animation: reportFilterPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: top right;
+}
+
+.report-filter-btn {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+.report-filter-btn:hover {
+    transform: translateY(-1px);
+}
+.report-filter-btn:active {
+    transform: scale(0.96);
+}
+
+.report-service-bar {
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==================== MASTER DATA & LOG OUT MODAL ==================== */
+@keyframes masterItemIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.master-data-item {
+    animation: masterItemIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+.master-data-item:hover {
+    transform: translateY(-1px);
+    border-color: #BFDBFE;
+}
+
+.master-form-collapse {
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes logoutModalPop {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.logout-modal-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.logout-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.logout-modal-card {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.logout-modal-backdrop.is-open .logout-modal-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ==================== FILTER KUSTOM BERANDA (TANPA DESAIN BAWAAN) ==================== */
+.beranda-select-reset {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+}
+.beranda-select-reset::-ms-expand {
+    display: none;
+}
+
+.beranda-filter-pill {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.2s ease,
+                color 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+.beranda-filter-pill:active {
+    transform: scale(0.95);
+}
+
+.beranda-pop-menu {
+    animation: reportFilterPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: top right;
+}
+
+.popular-service-bar {
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==================== ANIMASI SMOOTH GRAFIK HIJAU ==================== */
+@keyframes greenLineDraw {
+    0% {
+        stroke-dashoffset: var(--line-len, 900);
+        opacity: 0.35;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes greenAreaFade {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chart-wrapper-transition {
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chart-wrapper-switching {
+    opacity: 0.15;
+    transform: translateY(5px);
+}
+
+.chart-line-animate {
+    animation: greenLineDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chart-area-animate {
+    transform-origin: center bottom;
+    animation: greenAreaFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chart-dot-smooth {
+    transition: cx 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                cy 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                r 0.2s ease,
+                fill 0.2s ease;
+}
+
+#chart-active-line {
+    transition: x1 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                x2 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                y1 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.25s ease;
+}
+
+/* ==================== MODAL POP-UP DAFTAR LAYANAN KLINIK ==================== */
+.services-modal-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+}
+.services-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.services-modal-card {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.services-modal-backdrop.is-open .services-modal-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ==================== LOGIN, REGISTER & REFRESH LOADER ==================== */
+@keyframes dcWaveDrift {
+    0%, 100% { transform: translateX(0px) translateY(0px); }
+    50% { transform: translateX(-18px) translateY(5px); }
+}
+@keyframes dcMascotFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(-1.5deg); }
+}
+@keyframes dcToothBounce {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-5px) scale(1.04); }
+}
+@keyframes dcCardRise {
+    0% { opacity: 0; transform: translateY(22px) scale(0.985); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dcShineSweep {
+    0% { transform: translateX(-140%) skewX(-20deg); }
+    60%, 100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes dcRingSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes dcPulseScale {
+    0%, 100% { transform: scale(0.96); }
+    50% { transform: scale(1.06); }
+}
+@keyframes dcProgressSlide {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(15%); }
+    100% { transform: translateX(220%); }
+}
+@keyframes dcFadeOutUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-14px) scale(1.02); }
+}
+
+.dc-wave-slow { animation: dcWaveDrift 8s ease-in-out infinite; }
+.dc-mascot-float { animation: dcMascotFloat 4.2s ease-in-out infinite; }
+.dc-tooth-bounce { animation: dcToothBounce 3.1s ease-in-out infinite; }
+.dc-card-rise { animation: dcCardRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dc-ring-spin { animation: dcRingSpin 1.15s linear infinite; }
+.dc-pulse-scale { animation: dcPulseScale 1.6s ease-in-out infinite; }
+.dc-progress-bar { animation: dcProgressSlide 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.dc-loader-exit { animation: dcFadeOutUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+.dc-pill-input {
+    width: 100%;
+    height: 48px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid #dbeafe;
+    box-shadow: 0 6px 18px rgba(13, 71, 161, 0.08);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+}
+.dc-pill-input:focus-within {
+    border-color: #1d70eb;
+    box-shadow: 0 0 0 4px rgba(29, 112, 235, 0.14), 0 10px 22px rgba(13, 71, 161, 0.13);
+    transform: translateY(-1px);
+}
+
+.dc-btn-gloss {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2b86ff 0%, #0b57d0 100%);
+    box-shadow: 0 10px 24px rgba(11, 87, 208, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.dc-btn-gloss::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+    animation: dcShineSweep 4.2s ease-in-out infinite;
+}
+
+/* Saat sesi valid saat refresh: sembunyikan auth & langsung tampilkan loader sebelum JS jalan */
+  html[data-auth-ok="1"] #auth-screen {
+    display: none !important;
+  }
+  html[data-auth-ok="1"]:not([data-app-ready="1"]) #app-refresh-loader {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+#app-shell.auth-locked #main-scroll-area,
+#app-shell.auth-locked #bottom-nav {
+    filter: blur(6px);
+    pointer-events: none;
+    user-select: none;
+}
+@keyframes logoutBackdropIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes logoutCardPop {
+    0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+    65% { opacity: 1; transform: translateY(-2px) scale(1.015); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes logoutPulseRing {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+  @keyframes logoutIconWiggle {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(2px); }
+    75% { transform: translateX(-2px); }
+  }
+
+  .logout-modal-backdrop {
+    display: none;
+    animation: logoutBackdropIn 0.22s ease-out both;
+  }
+  .logout-modal-backdrop.is-open {
+    display: flex;
+  }
+  .logout-modal-backdrop.is-open .logout-modal-card {
+    animation: logoutCardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .logout-pulse-ring {
+    animation: logoutPulseRing 1.7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .logout-icon-wiggle {
+    animation: logoutIconWiggle 2.2s ease-in-out infinite;
+  }
+  
