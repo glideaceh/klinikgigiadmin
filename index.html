@@ -469,88 +469,89 @@
         <!-- Main Scrollable Viewport -->
         <main id="main-scroll-area" class="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar pb-7">
             
-            <!-- ==================== STICKY TOP NAVBAR (KHUSUS HALAMAN HOME / BERANDA) ==================== -->
-            <header id="sticky-top-navbar" class="sticky top-0 z-30 bg-[#F4F8FD]/90 backdrop-blur-md border-b border-transparent transition-all duration-200 px-4 pt-3 pb-2.5">
-                <div class="flex items-center justify-between">
-                    <div onclick="switchTab('beranda')" class="flex items-center gap-2.5 cursor-pointer select-none min-w-0">
-                        <div class="w-10 h-10 flex items-center justify-center shrink-0">
-                            <svg class="w-9 h-9 text-[#1565C0]" viewBox="0 0 48 48" fill="none">
-                                <path d="M14.5 7C9.8 7 6.5 10.7 6.5 15.8C6.5 20.6 8.6 24.4 9.7 28.8C10.9 33.6 11.4 41 15.2 41C18.3 41 19.3 35.2 21.5 32.3C22.4 31.1 23.2 30.6 24 30.6C24.8 30.6 25.6 31.1 26.5 32.3C28.7 35.2 29.7 41 32.8 41C36.6 41 37.1 33.6 38.3 28.8C39.4 24.4 41.5 20.6 41.5 15.8C41.5 10.7 38.2 7 33.5 7C30.3 7 27.6 8.8 24 8.8C20.4 8.8 17.7 7 14.5 7Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <h1 class="text-[16px] font-extrabold text-[#131D3B] leading-tight tracking-tight truncate">Klinik Gigi SehatPlus</h1>
-                            <p class="text-[10.5px] font-semibold text-[#1565C0] leading-tight mt-0.5 truncate">Senyum Sehat, Hidup Lebih Baik</p>
+ <!-- ==================== STICKY TOP NAVBAR (KHUSUS HALAMAN HOME / BERANDA) ==================== -->
+<header id="sticky-top-navbar" class="sticky top-0 z-30 bg-[#F4F8FD]/90 backdrop-blur-md border-b border-transparent transition-all duration-200 px-4 pt-3 pb-2.5">
+    <div class="flex items-center justify-between">
+        <div onclick="switchTab('beranda')" class="flex items-center gap-2.5 cursor-pointer select-none min-w-0">
+            <div id="navbar-clinic-logo-box" class="w-10 h-10 rounded-2xl overflow-hidden flex items-center justify-center shrink-0">
+                <img id="navbar-clinic-logo" data-clinic-logo src="" alt="Logo Klinik" class="hidden w-full h-full object-contain">
+                <svg id="navbar-clinic-logo-fallback" class="w-9 h-9 text-[#1565C0]" viewBox="0 0 48 48" fill="none">
+                    <path d="M14.5 7C9.8 7 6.5 10.7 6.5 15.8C6.5 20.6 8.6 24.4 9.7 28.8C10.9 33.6 11.4 41 15.2 41C18.3 41 19.3 35.2 21.5 32.3C22.4 31.1 23.2 30.6 24 30.6C24.8 30.6 25.6 31.1 26.5 32.3C28.7 35.2 29.7 41 32.8 41C36.6 41 37.1 33.6 38.3 28.8C39.4 24.4 41.5 20.6 41.5 15.8C41.5 10.7 38.2 7 33.5 7C30.3 7 27.6 8.8 24 8.8C20.4 8.8 17.7 7 14.5 7Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="min-w-0">
+                <h1 id="navbar-clinic-name" data-clinic-name class="text-[16px] font-extrabold text-[#131D3B] leading-tight tracking-tight truncate">Klinik Gigi SehatPlus</h1>
+                <p class="text-[10.5px] font-semibold text-[#1565C0] leading-tight mt-0.5 truncate">Senyum Sehat, Hidup Lebih Baik</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 relative shrink-0">
+            <button id="btn-notif" onclick="toggleNotifications()" aria-label="Notifikasi" class="relative p-2 rounded-full hover:bg-white/80 active:scale-95 transition">
+                <svg class="w-6 h-6 text-[#1565C0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span id="notif-badge" class="absolute top-1 right-1 w-[17px] h-[17px] bg-[#EF4444] text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm ring-2 ring-[#F4F8FD]">3</span>
+            </button>
+
+            <button id="btn-profile" onclick="toggleProfileMenu()" aria-label="Profil Admin" class="flex items-center gap-1 p-0.5 rounded-full hover:bg-white/80 active:scale-95 transition">
+                <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-white shadow-sm bg-[#DCEAFE]">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80" 
+                         onerror="this.src='https://placehold.co/100x100/1565C0/FFFFFF?text=Dr'"
+                         alt="Admin Klinik" class="w-full h-full object-cover">
+                </div>
+                <svg class="w-3.5 h-3.5 text-[#131D3B]" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+            </button>
+
+            <div id="dropdown-notif" class="hidden absolute right-0 top-12 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 p-3 z-50 tab-view">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                    <span class="text-xs font-bold text-[#131D3B]">Notifikasi Terbaru</span>
+                    <button onclick="markAllRead()" class="text-[11px] font-semibold text-[#1565C0] hover:underline">Tandai dibaca</button>
+                </div>
+                <div id="notif-items" class="space-y-2 text-xs">
+                    <div class="p-2 rounded-xl bg-[#EBF3FE]/60 flex gap-2.5 items-start">
+                        <span class="w-2 h-2 rounded-full bg-[#1565C0] mt-1.5 shrink-0"></span>
+                        <div>
+                            <p class="font-semibold text-[#131D3B]">Janji Temu Baru</p>
+                            <p class="text-slate-500 text-[11px]">Rina Marlina memesan Scaling Gigi pukul 14:30 WIB.</p>
                         </div>
                     </div>
-
-                    <div class="flex items-center gap-2.5 relative shrink-0">
-                        <button id="btn-notif" onclick="toggleNotifications()" aria-label="Notifikasi" class="relative p-2 rounded-full hover:bg-white/80 active:scale-95 transition">
-                            <svg class="w-6 h-6 text-[#1565C0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                            </svg>
-                            <span id="notif-badge" class="absolute top-1 right-1 w-[17px] h-[17px] bg-[#EF4444] text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm ring-2 ring-[#F4F8FD]">3</span>
-                        </button>
-
-                        <button id="btn-profile" onclick="toggleProfileMenu()" aria-label="Profil Admin" class="flex items-center gap-1 p-0.5 rounded-full hover:bg-white/80 active:scale-95 transition">
-                            <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-white shadow-sm bg-[#DCEAFE]">
-                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80" 
-                                     onerror="this.src='https://placehold.co/100x100/1565C0/FFFFFF?text=Dr'"
-                                     alt="Admin Klinik" class="w-full h-full object-cover">
-                            </div>
-                            <svg class="w-3.5 h-3.5 text-[#131D3B]" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                            </svg>
-                        </button>
-
-                        <div id="dropdown-notif" class="hidden absolute right-0 top-12 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 p-3 z-50 tab-view">
-                            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-                                <span class="text-xs font-bold text-[#131D3B]">Notifikasi Terbaru</span>
-                                <button onclick="markAllRead()" class="text-[11px] font-semibold text-[#1565C0] hover:underline">Tandai dibaca</button>
-                            </div>
-                            <div id="notif-items" class="space-y-2 text-xs">
-                                <div class="p-2 rounded-xl bg-[#EBF3FE]/60 flex gap-2.5 items-start">
-                                    <span class="w-2 h-2 rounded-full bg-[#1565C0] mt-1.5 shrink-0"></span>
-                                    <div>
-                                        <p class="font-semibold text-[#131D3B]">Janji Temu Baru</p>
-                                        <p class="text-slate-500 text-[11px]">Rina Marlina memesan Scaling Gigi pukul 14:30 WIB.</p>
-                                    </div>
-                                </div>
-                                <div class="p-2 rounded-xl bg-[#EBF3FE]/60 flex gap-2.5 items-start">
-                                    <span class="w-2 h-2 rounded-full bg-[#10B981] mt-1.5 shrink-0"></span>
-                                    <div>
-                                        <p class="font-semibold text-[#131D3B]">Pasien Baru Terdaftar</p>
-                                        <p class="text-slate-500 text-[11px]">Budi Santoso melengkapi rekam medis digital.</p>
-                                    </div>
-                                </div>
-                                <div class="p-2 rounded-xl bg-[#EBF3FE]/60 flex gap-2.5 items-start">
-                                    <span class="w-2 h-2 rounded-full bg-[#F59E0B] mt-1.5 shrink-0"></span>
-                                    <div>
-                                        <p class="font-semibold text-[#131D3B]">Stok Bahan Tambal</p>
-                                        <p class="text-slate-500 text-[11px]">Komposit Resin A2 tersisa 4 unit di ruang poli 2.</p>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="p-2 rounded-xl bg-[#EBF3FE]/60 flex gap-2.5 items-start">
+                        <span class="w-2 h-2 rounded-full bg-[#10B981] mt-1.5 shrink-0"></span>
+                        <div>
+                            <p class="font-semibold text-[#131D3B]">Pasien Baru Terdaftar</p>
+                            <p class="text-slate-500 text-[11px]">Budi Santoso melengkapi rekam medis digital.</p>
                         </div>
-
-                       <div id="dropdown-profile" class="hidden absolute right-0 top-12 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50 tab-view">
-    <div class="px-3.5 py-2 border-b border-slate-100">
-        <p id="header-user-name" class="text-xs font-bold text-[#131D3B] truncate">drg. Nadia Putri</p>
-        <p id="header-user-role" class="text-[11px] text-slate-400 truncate">Super Admin Klinik</p>
-    </div>
-    <button type="button" onclick="switchTab('pengaturan'); toggleProfileMenu()" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition cursor-pointer">
-        <i class="fa-solid fa-gear w-3.5 text-center text-[#1565C0]"></i>
-        <span>Pengaturan Akun</span>
-    </button>
-    <button type="button" onclick="openLogoutConfirmModal('beranda')" class="w-full text-left px-3.5 py-2 text-xs text-rose-600 font-semibold hover:bg-rose-50 flex items-center gap-2.5 transition cursor-pointer">
-        <i class="fa-solid fa-right-from-bracket w-3.5 text-center"></i>
-        <span>Keluar Panel</span>
-    </button>
-</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-[#EBF3FE]/60 flex gap-2.5 items-start">
+                        <span class="w-2 h-2 rounded-full bg-[#F59E0B] mt-1.5 shrink-0"></span>
+                        <div>
+                            <p class="font-semibold text-[#131D3B]">Stok Bahan Tambal</p>
+                            <p class="text-slate-500 text-[11px]">Komposit Resin A2 tersisa 4 unit di ruang poli 2.</p>
+                        </div>
                     </div>
                 </div>
-            </header>
+            </div>
+
+            <div id="dropdown-profile" class="hidden absolute right-0 top-12 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50 tab-view">
+                <div class="px-3.5 py-2 border-b border-slate-100">
+                    <p id="header-user-name" class="text-xs font-bold text-[#131D3B] truncate">drg. Nadia Putri</p>
+                    <p id="header-user-role" class="text-[11px] text-slate-400 truncate">Super Admin Klinik</p>
+                </div>
+                <button type="button" onclick="switchTab('pengaturan'); toggleProfileMenu()" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition cursor-pointer">
+                    <i class="fa-solid fa-gear w-3.5 text-center text-[#1565C0]"></i>
+                    <span>Pengaturan Akun</span>
+                </button>
+                <button type="button" onclick="openLogoutConfirmModal('beranda')" class="w-full text-left px-3.5 py-2 text-xs text-rose-600 font-semibold hover:bg-rose-50 flex items-center gap-2.5 transition cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket w-3.5 text-center"></i>
+                    <span>Keluar Panel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
 
           <!-- ==================== TAB 1: BERANDA (HOME DASHBOARD) ==================== -->
 <div id="view-beranda" class="tab-view px-4 pt-2 pb-6 space-y-4">
@@ -561,7 +562,7 @@
                 Hallo, Admin <span class="text-2xl inline-block origin-bottom-right hover:rotate-12 transition-transform cursor-pointer">👋</span>
             </h2>
             <p class="text-[12.5px] font-medium text-[#3B4968] leading-snug mt-1">
-                Selamat datang di panel admin Klinik Gigi SehatPlus
+                Selamat datang di panel admin <h1 id="navbar-clinic-name" data-clinic-name class="text-[12.5px] font-medium text-[#3B4968]">Klinik Gigi SehatPlus</h1>
             </p>
         </div>
 
@@ -2784,63 +2785,62 @@
     </div>
 
     <!-- Area Kertas Struk -->
-    <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3.5 sm:p-4">
-        <div id="receipt-print-area" class="thermal-paper rounded-2xl shadow-sm border border-slate-200/70 px-5 py-6 space-y-4">
-            <!-- Logo & Identitas Klinik -->
-<div class="text-center space-y-1.5">
-    <div id="receipt-logo-frame" class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200/80 mx-auto mb-1 overflow-hidden">
-        <img id="receipt-clinic-logo" src="" alt="Logo Klinik" class="w-full h-full object-contain hidden">
-        <i id="receipt-clinic-logo-fallback" class="fa-solid fa-tooth text-2xl text-[#1565C0]"></i>
-    </div>
-    <h2 class="text-lg font-bold text-gray-900 tracking-tight leading-snug">
-        Praktek Dental Terapis Wirza
-    </h2>
-    <p class="text-[13.5px] text-gray-800 leading-snug">
-        Jln. AMD Ir. Seulanga No. 3<br>
-        Kota Banda Aceh<br>
-        08116856191
-    </p>
-</div>
-
-            <!-- Tanggal/Jam, Nomor Struk & Nama Pasien -->
-            <div class="pt-1 space-y-1 text-[14.5px] text-gray-900">
-                <div class="flex items-baseline justify-between gap-2">
-                    <span id="receipt-datetime">-</span>
-                    <span id="receipt-number" class="font-medium shrink-0">#01</span>
-                </div>
-                <div id="receipt-patient-name" class="text-[15.5px] font-medium text-gray-900">-</div>
+<div class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3.5 sm:p-4">
+    <div id="receipt-print-area" class="thermal-paper rounded-2xl shadow-sm border border-slate-200/70 px-5 py-6 space-y-4">
+        <!-- Logo & Identitas Klinik (Realtime dari Sheet Klinik: Kolom F, B, C, D) -->
+        <div class="text-center space-y-1.5">
+            <div id="receipt-logo-frame" class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200/80 mx-auto mb-1 overflow-hidden">
+                <img id="receipt-clinic-logo" data-clinic-logo src="" alt="Logo Klinik" class="w-full h-full object-contain hidden">
+                <i id="receipt-clinic-logo-fallback" class="fa-solid fa-tooth text-2xl text-[#1565C0]"></i>
             </div>
-
-            <div class="thermal-dash"></div>
-
-            <!-- Daftar Layanan Terapi & Kalkulasi -->
-            <div id="receipt-items-container" class="space-y-2.5"></div>
-
-            <div class="thermal-dash"></div>
-
-            <!-- Total, Tunai & Kembalian -->
-            <div class="space-y-1.5 text-[15px]">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-gray-900 text-[16px]">Total</span>
-                    <span id="receipt-total-amount" class="font-bold text-gray-900 text-[16px]">Rp0</span>
-                </div>
-                <div class="flex items-center justify-between gap-2 text-gray-800">
-                    <span>Tunai</span>
-                    <span id="receipt-cash-amount">Rp0</span>
-                </div>
-                <div id="receipt-change-row" class="flex items-center justify-between gap-2 text-gray-700 text-[13.5px]">
-                    <span>Kembalian</span>
-                    <span id="receipt-change-amount">Rp0</span>
-                </div>
+            <h2 id="receipt-clinic-name" data-clinic-name class="text-lg font-bold text-gray-900 tracking-tight leading-snug">
+                Praktek Dental Terapis Wirza
+            </h2>
+            <p class="text-[13.5px] text-gray-800 leading-snug">
+                <span id="receipt-clinic-address" class="block whitespace-pre-line">Jln. AMD Ir. Seulanga No. 3&#10;Kota Banda Aceh</span>
+                <span id="receipt-clinic-phone" class="block">08116856191</span>
+            </p>
+        </div>
+        
+        <!-- Tanggal/Jam, Nomor Struk & Nama Pasien -->
+        <div class="pt-1 space-y-1 text-[14.5px] text-gray-900">
+            <div class="flex items-baseline justify-between gap-2">
+                <span id="receipt-datetime">-</span>
+                <span id="receipt-number" class="font-medium shrink-0">#01</span>
             </div>
-
-            <!-- Footer Ucapan -->
-            <div class="pt-3 text-center space-y-1">
-                <p class="text-[15.5px] font-medium text-gray-900">Terima kasih</p>
-                <p class="text-[15.5px] font-medium text-gray-900">Periksa Gigi 6 bulan sekali</p>
+            <div id="receipt-patient-name" class="text-[15.5px] font-medium text-gray-900">-</div>
+        </div>
+        
+        <div class="thermal-dash"></div>
+        
+        <!-- Daftar Layanan Terapi & Kalkulasi -->
+        <div id="receipt-items-container" class="space-y-2.5"></div>
+        
+        <div class="thermal-dash"></div>
+        
+        <!-- Total, Tunai & Kembalian -->
+        <div class="space-y-1.5 text-[15px]">
+            <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-gray-900 text-[16px]">Total</span>
+                <span id="receipt-total-amount" class="font-bold text-gray-900 text-[16px]">Rp0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-gray-800">
+                <span>Tunai</span>
+                <span id="receipt-cash-amount">Rp0</span>
+            </div>
+            <div id="receipt-change-row" class="flex items-center justify-between gap-2 text-gray-700 text-[13.5px]">
+                <span>Kembalian</span>
+                <span id="receipt-change-amount">Rp0</span>
             </div>
         </div>
+        
+        <!-- Footer Ucapan -->
+        <div class="pt-3 text-center space-y-1">
+            <p class="text-[15.5px] font-medium text-gray-900">Terima kasih</p>
+            <p class="text-[15.5px] font-medium text-gray-900">Periksa Gigi 6 bulan sekali</p>
+        </div>
     </div>
+</div>
 
 <!-- Action Bar: Cetak, Download & Bagikan via WhatsApp -->
 <div class="shrink-0 bg-white border-t border-slate-200/80 p-3.5 space-y-2 no-print">
@@ -3963,17 +3963,29 @@ function normalizeBerobatRows(rawData) {
         let nama = '';
         let tglJam = '';
         let status = 'Checkin';
+        let totalBiaya = '';
+        let noIdPesanan = '';
         
         if (Array.isArray(item)) {
             noId = String(item[0] || '').trim();
             nama = String(item[1] || '').trim();
             tglJam = String(item[2] || '').trim();
             status = String(item[3] || 'Checkin').trim() || 'Checkin';
+            totalBiaya = item[4] ?? '';
+            noIdPesanan = String(item[5] || '').trim();
         } else if (item && typeof item === 'object') {
             noId = String(item.noId ?? item.NoID ?? item['No.ID'] ?? item.id ?? item.ID ?? item.colA ?? '').trim();
             nama = String(item.nama ?? item.Nama ?? item.colB ?? '').trim();
             tglJam = String(item.tglJam ?? item.tanggalJam ?? item['Tgl dan jam'] ?? item.waktu ?? item.timestamp ?? item.colC ?? '').trim();
             status = String(item.status ?? item.Status ?? item.colD ?? 'Checkin').trim() || 'Checkin';
+            totalBiaya = item.totalBiaya ?? item.TotalBiaya ?? item['Total Biaya'] ?? item.colE ?? '';
+            noIdPesanan = String(
+                item.noIdPesanan ??
+                item.orderId ??
+                item['No. ID Pesanan'] ??
+                item.colF ??
+                ''
+            ).trim();
         }
         
         const isHeader = noId.toLowerCase() === 'no.id' && nama.toLowerCase() === 'nama';
@@ -3987,14 +3999,17 @@ function normalizeBerobatRows(rawData) {
             null;
         
         const ageText = matchedPatient ? calculateAgeText(matchedPatient.tanggalLahir) : '-';
+        const resolvedOrderId = noIdPesanan || generateOrderIdForBerobat();
         
         normalized.push({
-            uid: `${noId}-${tglJam || index}`,
+            uid: `${noId}-${tglJam || index}-${resolvedOrderId}`,
             id: noId || '-',
             nama: nama || matchedPatient?.nama || noId || '-',
             umur: ageText,
             tglJam: tglJam || formatDateTimeForBerobatSheet(),
-            status
+            status,
+            totalBiaya,
+            noIdPesanan: resolvedOrderId
         });
     });
     
@@ -4020,7 +4035,7 @@ function setScannerVisitsLoadingState(loading, forceVisual = false) {
 function getBerobatFingerprint(items) {
     if (!Array.isArray(items) || items.length === 0) return 'EMPTY';
     return items
-        .map(it => `${String(it.id || '').trim().toLowerCase()}|${String(it.nama || '').trim()}|${String(it.tglJam || '').trim()}|${String(it.status || '').trim()}`)
+        .map(it => `${String(it.id || '').trim().toLowerCase()}|${String(it.nama || '').trim()}|${String(it.tglJam || '').trim()}|${String(it.status || '').trim()}|${String(it.noIdPesanan || '').trim()}`)
         .join('||');
 }
 
@@ -4122,15 +4137,32 @@ async function syncBerobatFromSheet(showLoading = false, notifyUser = false, for
     }
 }
 
+function generateOrderIdForBerobat(dateObj = new Date()) {
+    const yyyy = dateObj.getFullYear();
+    const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const dd = String(dateObj.getDate()).padStart(2, '0');
+    const hh = String(dateObj.getHours()).padStart(2, '0');
+    const min = String(dateObj.getMinutes()).padStart(2, '0');
+    const sec = String(dateObj.getSeconds()).padStart(2, '0');
+    const rand = String(Math.floor(100 + Math.random() * 900));
+    return `ORD-${yyyy}${mm}${dd}-${hh}${min}${sec}-${rand}`;
+}
+
 async function saveBerobatToSheet(record) {
+    const orderId = String(record.noIdPesanan || record.orderId || '').trim() || generateOrderIdForBerobat();
+    const status = record.status || 'Checkin';
+    const totalBiaya = record.totalBiaya ?? '';
+    
     const payload = {
         sheet: 'Berobat',
         action: 'addBerobat',
         noId: record.id,
         nama: record.nama,
         tglJam: record.tglJam,
-        status: record.status || 'Checkin',
-        values: [record.id, record.nama, record.tglJam, record.status || 'Checkin']
+        status,
+        totalBiaya,
+        noIdPesanan: orderId, // Kolom F
+        values: [record.id, record.nama, record.tglJam, status, totalBiaya, orderId]
     };
     
     const response = await fetch(APPS_SCRIPT_URL, {
@@ -4254,19 +4286,22 @@ async function addPatientToBerobatSheet(patientInfo, options = {}) {
     const status = 'Checkin';
     const umur = matchedPatient?.tanggalLahir ? calculateAgeText(matchedPatient.tanggalLahir) : '-';
 
+  const noIdPesanan = generateOrderIdForBerobat(now);
+
     const newRecord = {
-        uid: `${noId}-${tglJam}`,
+        uid: `${noId}-${tglJam}-${noIdPesanan}`,
         id: noId || '-',
         nama: nama || noId || '-',
         tglJam,
         status,
+        noIdPesanan, // Kolom F sheet Berobat
         umur,
         _pendingSync: true,
         meta: matchedPatient ?
             `${umur} • ${matchedPatient.pekerjaan || '-'}` :
             'Pasien Klinik SehatPlus'
     };
-
+  
     // Tambahkan sekali saja & render tanpa memicu ulang animasi kartu lama
     todayVisitsDirectory = [
         newRecord,
@@ -5798,11 +5833,14 @@ let isIntraOralLoaded = false;
 let activeMrPatient = { id: '', nama: '' };
 let currentPatientMedicalRecords = [];
 
-function formatTodayDateOnlyForMr(dateObj = new Date()) {
+function formatTodayDateTimeForMr(dateObj = new Date()) {
     const dd = String(dateObj.getDate()).padStart(2, '0');
     const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
     const yyyy = dateObj.getFullYear();
-    return `${dd}/${mm}/${yyyy}`;
+    const hh = String(dateObj.getHours()).padStart(2, '0');
+    const min = String(dateObj.getMinutes()).padStart(2, '0');
+    const ss = String(dateObj.getSeconds()).padStart(2, '0');
+    return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
 }
 
 async function fetchIntraOralCodesFromSheet() {
@@ -5926,14 +5964,14 @@ function openNewMedicalRecordForm() {
     
     document.getElementById('mr-input-id').value = activeMrPatient.id;
     document.getElementById('mr-input-nama').value = activeMrPatient.nama;
-    document.getElementById('mr-input-tanggal').value = formatTodayDateOnlyForMr();
+    document.getElementById('mr-input-tanggal').value = formatTodayDateTimeForMr();
     document.getElementById('mr-input-inspeksi').value = '';
     document.getElementById('mr-input-sondasi').value = '';
     document.getElementById('mr-input-tindakan').value = '';
     
     setMultiSelectValues('terapi', []);
     setMultiSelectValues('diagnosa', []);
-    
+
     updateSelectedTeethUi([]);
     renderIntraOralToothSelector();
     document.getElementById('mr-form-popup-backdrop')?.classList.add('is-open');
@@ -6483,6 +6521,63 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
+function extractDateKey_(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+
+    const dmy = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (dmy) {
+        return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+    }
+
+    const ymd = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (ymd) {
+        return `${ymd[1]}-${ymd[2].padStart(2, '0')}-${ymd[3].padStart(2, '0')}`;
+    }
+
+    return typeof parseVisitDateKey === 'function' ? parseVisitDateKey(raw) : '';
+}
+
+function findLocalBerobatOrderId_(id, nama, tanggalStr) {
+    const visits = Array.isArray(todayVisitsDirectory) ? todayVisitsDirectory : [];
+    if (visits.length === 0) return '';
+
+    const normId = String(id || '').replace(/\s+/g, '').toLowerCase();
+    const normNama = String(nama || '').trim().toLowerCase();
+    const targetDateKey = extractDateKey_(tanggalStr);
+    if (!targetDateKey) return '';
+
+    // Prioritas 1: Cocok ID (A), Nama (B), dan Tanggal Berobat (C) hari yang sama
+    for (let i = visits.length - 1; i >= 0; i--) {
+        const v = visits[i] || {};
+        const vId = String(v.id || v.noId || v.kolomA || '').replace(/\s+/g, '').toLowerCase();
+        const vNama = String(v.nama || v.kolomB || '').trim().toLowerCase();
+        const vDateKey = extractDateKey_(v.tglJam || v.tanggal || v.kolomC);
+        const vOrderId = String(v.noIdPesanan || v.orderId || v.kolomF || v['No. ID Pesanan'] || '').trim();
+
+        if (!vOrderId || vDateKey !== targetDateKey) continue;
+        if (normId && vId === normId && (!normNama || vNama === normNama)) {
+            return vOrderId;
+        }
+    }
+
+    // Prioritas 2: Jika ID kosong, cocok Nama (B) dan Tanggal Berobat (C) hari yang sama
+    if (!normId && normNama) {
+        for (let i = visits.length - 1; i >= 0; i--) {
+            const v = visits[i] || {};
+            const vNama = String(v.nama || v.kolomB || '').trim().toLowerCase();
+            const vDateKey = extractDateKey_(v.tglJam || v.tanggal || v.kolomC);
+            const vOrderId = String(v.noIdPesanan || v.orderId || v.kolomF || v['No. ID Pesanan'] || '').trim();
+
+            if (vOrderId && vDateKey === targetDateKey && vNama === normNama) {
+                return vOrderId;
+            }
+        }
+    }
+
+    return '';
+}
+
 async function submitMedicalRecordForm(event) {
     event.preventDefault();
     const layananTerapi = document.getElementById('mr-input-terapi').value.trim();
@@ -6517,20 +6612,37 @@ async function submitMedicalRecordForm(event) {
     const submitBtn = document.getElementById('btn-submit-mr');
     const origHtml = submitBtn.innerHTML;
 
+    const tanggalInputEl = document.getElementById('mr-input-tanggal');
+    const tanggalFinal = isEditMode ?
+        (tanggalInputEl.value.trim() || formatTodayDateTimeForMr()) :
+        formatTodayDateTimeForMr();
+    tanggalInputEl.value = tanggalFinal;
+
+    const idVal = document.getElementById('mr-input-id').value.trim();
+    const namaVal = document.getElementById('mr-input-nama').value.trim();
+    const existingEditRec = isEditMode
+        ? currentPatientMedicalRecords.find(r => String(r.rowIndex) === String(editRowVal))
+        : null;
+    const resolvedOrderId = isEditMode
+        ? String(existingEditRec?.noIdPesanan || existingEditRec?.orderId || '').trim()
+        : findLocalBerobatOrderId_(idVal, namaVal, tanggalFinal);
+
     const recordPayload = {
-    sheet: 'Rekam Medis',
-    action: isEditMode ? 'updateRekamMedis' : 'addRekamMedis',
-    rowIndex: isEditMode ? Number(editRowVal) : null,
-    id: document.getElementById('mr-input-id').value.trim(), // Kolom A
-    nama: document.getElementById('mr-input-nama').value.trim(), // Kolom B
-    kodeGigi: kodeGigi, // Kolom C
-    inspeksi: document.getElementById('mr-input-inspeksi').value.trim(), // Kolom D
-    sondasi: document.getElementById('mr-input-sondasi').value.trim(), // Kolom E
-    diagnosa: diagnosa, // Kolom F
-    tindakan: document.getElementById('mr-input-tindakan').value.trim(), // Kolom G
-    tanggal: document.getElementById('mr-input-tanggal').value.trim(), // Kolom H
-    layananTerapi: layananTerapi, // Kolom I
-    statusPembayaran: isEditMode ? undefined : 'Pending' // Kolom K
+        sheet: 'Rekam Medis',
+        action: isEditMode ? 'updateRekamMedis' : 'addRekamMedis',
+        rowIndex: isEditMode ? Number(editRowVal) : null,
+        id: idVal, // Kolom A
+        nama: namaVal, // Kolom B
+        kodeGigi: kodeGigi, // Kolom C
+        inspeksi: document.getElementById('mr-input-inspeksi').value.trim(), // Kolom D
+        sondasi: document.getElementById('mr-input-sondasi').value.trim(), // Kolom E
+        diagnosa: diagnosa, // Kolom F
+        tindakan: document.getElementById('mr-input-tindakan').value.trim(), // Kolom G
+        tanggal: tanggalFinal, // Kolom H (Tanggal + Jam)
+        layananTerapi: layananTerapi, // Kolom I
+        statusPembayaran: isEditMode ? undefined : 'Pending', // Kolom K
+        noIdPesanan: resolvedOrderId, // Kolom L (diambil dari Berobat kolom F hari ini; kosong jika tidak ada)
+        orderId: resolvedOrderId
     };
     recordPayload.values = [
         recordPayload.id,
@@ -6541,7 +6653,10 @@ async function submitMedicalRecordForm(event) {
         recordPayload.diagnosa,
         recordPayload.tindakan,
         recordPayload.tanggal,
-        recordPayload.layananTerapi
+        recordPayload.layananTerapi,
+        '',
+        recordPayload.statusPembayaran || '',
+        recordPayload.noIdPesanan
     ];
 
     submitBtn.disabled = true;
@@ -6556,24 +6671,30 @@ async function submitMedicalRecordForm(event) {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         let savedRowIndex = null;
-try {
-    const resJson = await res.json();
-    savedRowIndex = resJson?.data?.rowIndex || null;
-} catch (_) {}
+        let savedOrderId = resolvedOrderId;
+        try {
+            const resJson = await res.json();
+            savedRowIndex = resJson?.data?.rowIndex || null;
+            if (resJson?.data && Object.prototype.hasOwnProperty.call(resJson.data, 'noIdPesanan')) {
+                savedOrderId = String(resJson.data.noIdPesanan || '').trim();
+            }
+        } catch (_) {}
 
-closeMedicalRecordForm();
-if (!isEditMode && typeof renderMedicalRecordLoadingCards === 'function') {
-    renderMedicalRecordLoadingCards(3);
-}
-await syncPatientMedicalRecords(activeMrPatient.id, { showLoading: !isEditMode });
-if (!isEditMode) {
-    const latestRec = currentPatientMedicalRecords[0];
-    showPendingPaymentBanner({
-        ...recordPayload,
-        statusPembayaran: 'Pending',
-        mrRowIndex: savedRowIndex || latestRec?.rowIndex || null
-    });
-}
+        closeMedicalRecordForm();
+        if (!isEditMode && typeof renderMedicalRecordLoadingCards === 'function') {
+            renderMedicalRecordLoadingCards(3);
+        }
+        await syncPatientMedicalRecords(activeMrPatient.id, { showLoading: !isEditMode });
+        if (!isEditMode) {
+            const latestRec = currentPatientMedicalRecords[0];
+            showPendingPaymentBanner({
+                ...recordPayload,
+                noIdPesanan: savedOrderId,
+                orderId: savedOrderId,
+                statusPembayaran: 'Pending',
+                mrRowIndex: savedRowIndex || latestRec?.rowIndex || null
+            });
+        }
         showToast(
             isEditMode ? 'Riwayat rekam medis berhasil diperbarui ✓' : 'Riwayat baru tersimpan ke sheet Rekam Medis ✓',
             { type: 'success', title: 'Rekam Medis' }
@@ -7609,26 +7730,61 @@ function wrapReceiptCanvasText(ctx, text, maxWidth) {
     return lines;
 }
 
+function resolveClinicInfoForReceipt_() {
+    const rawCache = typeof readClinicProfileCache_ === 'function' ? readClinicProfileCache_() : null;
+    const normalized = rawCache ?
+        (typeof normalizeClinicObject_ === 'function' ? normalizeClinicObject_(rawCache) : rawCache) :
+        null;
+    
+    const domName = document.getElementById('receipt-clinic-name')?.textContent?.trim() || '';
+    const domAddress = document.getElementById('receipt-clinic-address')?.textContent?.trim() || '';
+    const domPhone = document.getElementById('receipt-clinic-phone')?.textContent?.trim() || '';
+    
+    const namaKlinik = (normalized?.namaKlinik || domName || 'Klinik Gigi SehatPlus').trim();
+    const alamatRaw = (normalized?.alamatKlinik || domAddress || '').trim();
+    const noHpRaw = normalized?.noHpKlinik || domPhone || '';
+    const noHpKlinik = typeof normalizePhoneKeepZero_ === 'function' ?
+        normalizePhoneKeepZero_(noHpRaw) :
+        String(noHpRaw).trim().replace(/^'+/, '');
+    
+    // Pecah alamat berdasarkan baris baru (\n) lalu bungkus otomatis jika barisnya panjang
+    const alamatLines = alamatRaw ?
+        alamatRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean) :
+        [];
+    
+    return {
+        namaKlinik,
+        alamatLines,
+        noHpKlinik
+    };
+}
+
 async function renderReceiptToJpgCanvas(receiptData) {
     const d = receiptData || lastConfirmedReceipt;
     if (!d) return null;
-
+    
+    // Pastikan data klinik dari sheet Klinik sudah disinkronkan sebelum menggambar canvas
+    if (typeof syncClinicProfileRealtimeFromSheet === 'function' && !readClinicProfileCache_()) {
+        await syncClinicProfileRealtimeFromSheet(false);
+    }
+    
+    const clinicInfo = resolveClinicInfoForReceipt_();
     const logoImg = await loadClinicLogoImageForCanvas();
-
-    const width = RECEIPT_JPG_WIDTH;   // 768px
+    
+    const width = RECEIPT_JPG_WIDTH; // 768px
     const height = RECEIPT_JPG_HEIGHT; // 1200px
     const padX = 64;
     const contentWidth = width - padX * 2;
-
+    
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
-
+    
     // Latar belakang putih penuh ukuran 768x1200px
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, width, height);
-
+    
     const drawDashedLine = (posY) => {
         ctx.save();
         ctx.beginPath();
@@ -7640,14 +7796,14 @@ async function renderReceiptToJpgCanvas(receiptData) {
         ctx.stroke();
         ctx.restore();
     };
-
+    
     let y = 58;
-
-    // 1. Logo Klinik di Bagian Atas Struk
+    
+    // 1. Logo Klinik di Bagian Atas Struk (Kolom F)
     const logoBoxSize = 112;
     const logoCenterX = width / 2;
     const logoCenterY = y + logoBoxSize / 2;
-
+    
     if (logoImg) {
         try {
             const ratio = Math.min(logoBoxSize / logoImg.naturalWidth, logoBoxSize / logoImg.naturalHeight);
@@ -7660,56 +7816,70 @@ async function renderReceiptToJpgCanvas(receiptData) {
     } else {
         drawDefaultDentalLogoEmblem(ctx, logoCenterX, logoCenterY, logoBoxSize);
     }
-
+    
     y += logoBoxSize + 34;
-
-    // 2. Identitas Klinik
+    
+    // 2. Identitas Klinik dari Sheet Klinik (Kolom B: Nama, Kolom C: Alamat, Kolom D: No. Hp)
     ctx.textAlign = 'center';
     ctx.fillStyle = '#111827';
     ctx.font = 'bold 34px sans-serif';
-    ctx.fillText('Praktek Dental Terapis Wirza', width / 2, y);
-    y += 40;
-
+    const clinicTitleLines = wrapReceiptCanvasText(ctx, clinicInfo.namaKlinik, contentWidth);
+    clinicTitleLines.forEach((titleLine, idx) => {
+        ctx.fillText(titleLine, width / 2, y);
+        y += idx === clinicTitleLines.length - 1 ? 40 : 38;
+    });
+    
     ctx.font = '500 25px sans-serif';
     ctx.fillStyle = '#1F2937';
-    ['Jln. AMD Ir. Seulanga No. 3', 'Kota Banda Aceh', '08116856191'].forEach(line => {
+    
+    const detailLines = [];
+    clinicInfo.alamatLines.forEach((rawLine) => {
+        wrapReceiptCanvasText(ctx, rawLine, contentWidth).forEach((wrapped) => {
+            detailLines.push(wrapped);
+        });
+    });
+    if (clinicInfo.noHpKlinik) {
+        detailLines.push(clinicInfo.noHpKlinik);
+    }
+    
+    detailLines.forEach((line) => {
         ctx.fillText(line, width / 2, y);
         y += 33;
     });
-
+    
     y += 18;
-
+    
     // 3. Tanggal/Jam, Nomor Struk & Nama Pasien
     ctx.textAlign = 'left';
     ctx.font = '500 26px sans-serif';
     ctx.fillStyle = '#111827';
     ctx.fillText(d.dateTimeText || '-', padX, y);
-
+    
     ctx.textAlign = 'right';
     ctx.fillText(d.receiptNumber || '#01', width - padX, y);
     y += 38;
-
+    
     ctx.textAlign = 'left';
     ctx.font = '600 28px sans-serif';
     ctx.fillText(d.patientName || '-', padX, y);
     y += 28;
-
+    
     drawDashedLine(y);
     y += 34;
-
+    
     // 4. Daftar Layanan Terapi & Kalkulasi
-    const items = Array.isArray(d.items) && d.items.length > 0
-        ? d.items
-        : [{
+    const items = Array.isArray(d.items) && d.items.length > 0 ?
+        d.items :
+        [{
             nama: 'Perawatan Gigi',
             qty: 1,
             unitPrice: d.totalBiaya || 0,
             subtotal: d.totalBiaya || 0
         }];
-
+    
     const itemGap = items.length > 6 ? 24 : 36;
     const titleLineStep = items.length > 6 ? 30 : 34;
-
+    
     items.forEach(item => {
         ctx.textAlign = 'left';
         ctx.font = 'bold 27px sans-serif';
@@ -7721,50 +7891,50 @@ async function renderReceiptToJpgCanvas(receiptData) {
                 y += titleLineStep;
             }
         });
-
+        
         if (y < height - 260) {
             ctx.font = '500 25px sans-serif';
             ctx.fillStyle = '#1F2937';
             ctx.textAlign = 'left';
             ctx.fillText(`${item.qty}x ${formatStrukAngka(item.unitPrice)}`, padX, y);
-
+            
             ctx.textAlign = 'right';
             ctx.fillText(formatStrukAngka(item.subtotal), width - padX, y);
             y += itemGap;
         }
     });
-
+    
     y = Math.max(y - 6, height - 350);
     drawDashedLine(y);
     y += 38;
-
+    
     // 5. Total, Tunai & Kembali
     ctx.textAlign = 'left';
     ctx.font = 'bold 29px sans-serif';
     ctx.fillStyle = '#111827';
     ctx.fillText('Total', padX, y);
-
+    
     ctx.textAlign = 'right';
     ctx.fillText(formatStrukRupiah(d.totalBiaya), width - padX, y);
     y += 38;
-
+    
     ctx.textAlign = 'left';
     ctx.font = '500 26px sans-serif';
     ctx.fillStyle = '#1F2937';
     ctx.fillText('Tunai', padX, y);
-
+    
     ctx.textAlign = 'right';
     ctx.fillText(formatStrukRupiah(d.nominalPembayaran), width - padX, y);
     y += 34;
-
+    
     ctx.textAlign = 'left';
     ctx.font = '500 24px sans-serif';
     ctx.fillStyle = '#4B5563';
     ctx.fillText('Kembali', padX, y);
-
+    
     ctx.textAlign = 'right';
     ctx.fillText(formatStrukRupiah(d.kembalian), width - padX, y);
-
+    
     // 6. Penutup Struk di Area Bawah (Tetap dalam 1200px)
     const footerStartY = Math.max(y + 52, height - 135);
     ctx.textAlign = 'center';
@@ -7772,7 +7942,7 @@ async function renderReceiptToJpgCanvas(receiptData) {
     ctx.fillStyle = '#111827';
     ctx.fillText('Terima kasih', width / 2, Math.min(footerStartY, height - 76));
     ctx.fillText('Periksa Gigi 6 bulan sekali', width / 2, Math.min(footerStartY + 38, height - 38));
-
+    
     return canvas;
 }
 
@@ -8279,6 +8449,52 @@ function formatHistoryDateDisplay(rawDateTime) {
     return str;
 }
 
+function parseDateTimeMs_(raw) {
+    if (!raw) return NaN;
+    const str = String(raw).trim();
+    
+    // Format dd/mm/yyyy [HH:mm[:ss]]
+    const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[,\s•T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if (dmy) {
+        const dt = new Date(
+            Number(dmy[3]),
+            Number(dmy[2]) - 1,
+            Number(dmy[1]),
+            Number(dmy[4] || 0),
+            Number(dmy[5] || 0),
+            Number(dmy[6] || 0)
+        );
+        return dt.getTime();
+    }
+    
+    const iso = new Date(str.replace(' ', 'T'));
+    return Number.isNaN(iso.getTime()) ? NaN : iso.getTime();
+}
+
+function normalizeDateOnlyKey_(rawDateStr) {
+    const str = String(rawDateStr || '').trim();
+    if (!str) return '';
+    // Format dd/mm/yyyy
+    const dmy = str.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    if (dmy) {
+        return `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
+    }
+    // Format yyyy-mm-dd
+    const ymd = str.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+    if (ymd) {
+        return `${ymd[1]}-${String(ymd[2]).padStart(2, '0')}-${String(ymd[3]).padStart(2, '0')}`;
+    }
+    const parsed = new Date(str.replace(' ', 'T'));
+    if (!Number.isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+    }
+    return '';
+}
+
+function normalizeOrderIdKey_(rawOrderId) {
+    return String(rawOrderId || '').trim().toLowerCase();
+}
+
 function normalizeBerobatHistoryRows(rawData) {
     let rows = [];
     if (Array.isArray(rawData?.berobat)) rows = rawData.berobat;
@@ -8303,28 +8519,235 @@ function normalizeBerobatHistoryRows(rawData) {
         const totalBiaya = Array.isArray(item) ?
             parseRupiahDigits(item[4]) :
             parseRupiahDigits(item.totalBiaya ?? item['Total Biaya'] ?? 0);
+        // Kolom F (index 5) pada Sheet Berobat = No ID Pesanan
+        const noIdPesanan = Array.isArray(item) ?
+            String(item[5] || '').trim() :
+            String(item.noIdPesanan ?? item.orderId ?? item['No.ID Pesanan'] ?? item['ID Pesanan'] ?? item.colF ?? '').trim();
         
         if (!noId && !nama) return;
         if (noId.toLowerCase() === 'no.id' && nama.toLowerCase() === 'nama') return;
-        
-        // Tampilkan baris yang sudah memiliki biaya atau berstatus selesai
         if (totalBiaya <= 0 && status.toLowerCase() !== 'selesai') return;
+        
+        const dateKey = normalizeDateOnlyKey_(rawTgl);
+        const patientKey = `${(noId || '-').toLowerCase()}__${(nama || '').toLowerCase()}`;
+        const syncKey = `${patientKey}__${dateKey}__${normalizeOrderIdKey_(noIdPesanan) || `row${idx}`}`;
         
         mapped.push({
             index: idx,
+            syncKey,
             noId: noId || '-',
             nama: nama || noId || '-',
+            noIdPesanan,
             rawDate: rawTgl || formatHistoryDateDisplay(new Date()),
             tanggalDisplay: formatHistoryDateDisplay(rawTgl || new Date()),
+            timestampMs: parseDateTimeMs_(rawTgl),
+            dateKey,
+            patientKey,
             status: status || 'Selesai',
-            totalBiaya
+            totalBiaya,
+            visitSeq: 1,
+            visitCountOnDay: 1
         });
     });
     
+    // Urutkan kronologis dulu agar kunjungan ke-1, ke-2, dst. di hari yang sama punya nomor urut tepat
+    mapped.sort((a, b) => {
+        if (!Number.isNaN(a.timestampMs) && !Number.isNaN(b.timestampMs) && a.timestampMs !== b.timestampMs) {
+            return a.timestampMs - b.timestampMs;
+        }
+        return a.index - b.index;
+    });
+    
+    const dayBuckets = new Map();
+    mapped.forEach(entry => {
+        const bucketKey = `${entry.patientKey}__${entry.dateKey || entry.index}`;
+        const list = dayBuckets.get(bucketKey) || [];
+        list.push(entry);
+        dayBuckets.set(bucketKey, list);
+    });
+    
+    dayBuckets.forEach(list => {
+        const total = list.length;
+        list.forEach((entry, i) => {
+            entry.visitSeq = i + 1;
+            entry.visitCountOnDay = total;
+        });
+    });
+    
+    // Balikkan agar transaksi terbaru tampil paling atas di Riwayat
     return mapped.reverse();
 }
 
-const PAYMENT_HISTORY_CACHE_KEY = 'sehatplus_payment_history_cache_v1';
+function pickBestRekamMedisRowForHistory_(rec, rmRows = []) {
+    const targetId = String(rec.noId || '').trim().toLowerCase();
+    const targetName = String(rec.nama || '').trim().toLowerCase();
+    const targetDateKey = rec.dateKey || normalizeDateOnlyKey_(rec.rawDate || rec.tanggalDisplay);
+    const targetOrderKey = normalizeOrderIdKey_(rec.noIdPesanan);
+    const targetTs = Number.isFinite(rec.timestampMs) ? rec.timestampMs : parseDateTimeMs_(rec.rawDate || rec.tanggalDisplay);
+    
+    const patientRows = (rmRows || [])
+        .map((row, rowIdx) => {
+            if (!row) return null;
+            const rowId = String(Array.isArray(row) ? row[0] : (row.noId ?? row.id ?? '')).trim().toLowerCase();
+            const rowName = String(Array.isArray(row) ? row[1] : (row.nama ?? '')).trim().toLowerCase();
+            const idMatch = targetId && targetId !== '-' && rowId === targetId;
+            const nameMatch = targetName && rowName === targetName;
+            if (!idMatch && !nameMatch) return null;
+            
+            // Kolom H (index 7) = Tanggal pada Rekam Medis
+            const rawRowDate = Array.isArray(row) ? row[7] : (row.tanggal ?? row.tglJam ?? '');
+            const rowDateKey = normalizeDateOnlyKey_(rawRowDate);
+            const rowTs = parseDateTimeMs_(rawRowDate);
+            
+            // Kolom L (index 11) = ID Pesanan pada Rekam Medis
+            const rawRowOrderId = Array.isArray(row) ?
+                row[11] :
+                (row.noIdPesanan ?? row.orderId ?? row['No.ID Pesanan'] ?? row['ID Pesanan'] ?? row.colL ?? '');
+            const rowOrderKey = normalizeOrderIdKey_(rawRowOrderId);
+            
+            const rawColJ = typeof extractKolomJFromRow === 'function' ?
+                extractKolomJFromRow(row) :
+                (Array.isArray(row) ? row[9] : (row.rincianBiaya ?? row.kolomJ ?? row['Kolom J'] ?? ''));
+            const parsedItems = parseKolomJReceiptItems_(rawColJ);
+            const rowTotal = parsedItems.reduce((sum, it) => sum + (Number(it.subtotal) || 0), 0);
+            
+            return { row, rowIdx, rowId, rowName, rowDateKey, rowOrderKey, rowTs, rowTotal, parsedItems };
+        })
+        .filter(Boolean);
+    
+    if (patientRows.length === 0) return null;
+    
+    // PRIORITAS 1: Kunci penuh -> Kolom A (ID) + Kolom B (Nama) + Kolom C/H (Tanggal saja) + Kolom F/L (ID Pesanan)
+    if (targetOrderKey && targetDateKey) {
+        const exactComposite = patientRows.find(r =>
+            r.rowOrderKey === targetOrderKey &&
+            r.rowDateKey === targetDateKey
+        );
+        if (exactComposite) return exactComposite;
+    }
+    
+    // PRIORITAS 2: Cocok ID Pesanan (Kolom F == Kolom L) meskipun format tanggal berbeda
+    if (targetOrderKey) {
+        const exactOrderOnly = patientRows.find(r => r.rowOrderKey === targetOrderKey);
+        if (exactOrderOnly) return exactOrderOnly;
+    }
+    
+    // PRIORITAS 3: Fallback ke tanggal yang sama (Kolom C == Kolom H) dengan urutan kronologis kunjungan ke-N
+    const sameDayRows = targetDateKey ?
+        patientRows.filter(r => r.rowDateKey === targetDateKey) :
+        [];
+    
+    const pool = sameDayRows.length > 0 ? sameDayRows : patientRows;
+    pool.sort((a, b) => {
+        if (!Number.isNaN(a.rowTs) && !Number.isNaN(b.rowTs) && a.rowTs !== b.rowTs) {
+            return a.rowTs - b.rowTs;
+        }
+        return a.rowIdx - b.rowIdx;
+    });
+    
+    // Jika ada jam valid pada kedua sisi (bukan 00:00:00), cari selisih waktu terdekat
+    const hasRealClock = (ts) => {
+        if (Number.isNaN(ts)) return false;
+        const d = new Date(ts);
+        return d.getHours() !== 0 || d.getMinutes() !== 0 || d.getSeconds() !== 0;
+    };
+    
+    if (hasRealClock(targetTs)) {
+        const withClock = pool.filter(r => hasRealClock(r.rowTs));
+        if (withClock.length > 0) {
+            withClock.sort((a, b) => {
+                const diffA = Math.abs(a.rowTs - targetTs);
+                const diffB = Math.abs(b.rowTs - targetTs);
+                if (diffA !== diffB) return diffA - diffB;
+                return Math.abs(a.rowTotal - (rec.totalBiaya || 0)) - Math.abs(b.rowTotal - (rec.totalBiaya || 0));
+            });
+            return withClock[0];
+        }
+    }
+    
+    // Cocokkan urutan kunjungan ke-N di hari yang sama (1 -> indeks 0, 2 -> indeks 1)
+    const seqIdx = Math.min(Math.max((rec.visitSeq || 1) - 1, 0), pool.length - 1);
+    const bySeq = pool[seqIdx];
+    if (bySeq && (rec.totalBiaya <= 0 || bySeq.rowTotal === rec.totalBiaya)) {
+        return bySeq;
+    }
+    
+    const exactTotal = [...pool].reverse().find(r => rec.totalBiaya > 0 && r.rowTotal === rec.totalBiaya);
+    return exactTotal || pool[pool.length - 1];
+}
+
+function parseKolomJReceiptItems_(rawColJ) {
+    const text = String(rawColJ || '').trim();
+    if (!text) return [];
+    
+    if (typeof parseRekamMedisKolomJItems === 'function') {
+        const parsed = parseRekamMedisKolomJItems(text);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((it, idx) => {
+                const qty = Math.max(1, Number(it.qty || 1) || 1);
+                const subtotal = Number(it.subtotal ?? (Number(it.unitPrice || 0) * qty)) || 0;
+                const unitPrice = Number(it.unitPrice || Math.round(subtotal / qty)) || 0;
+                return {
+                    nama: String(it.serviceName || it.nama || `Layanan ${idx + 1}`).trim(),
+                    qty,
+                    unitPrice,
+                    subtotal
+                };
+            });
+        }
+    }
+    
+    return text
+        .split(/[\n;|]+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map((part, idx) => {
+            const qtyMatch = part.match(/(?:x|\*)\s*(\d+)/i);
+            const qty = qtyMatch ? Math.max(1, Number(qtyMatch[1])) : 1;
+            
+            const eqMatch = part.match(/=\s*([^\n]+)$/);
+            const rawPrice = eqMatch ? eqMatch[1] : part;
+            const digits = String(rawPrice).replace(/[^\d]/g, '');
+            const subtotal = eqMatch && digits ? Number(digits) : 0;
+            
+            const nama = part
+                .replace(/=\s*[^\n]+$/, '')
+                .replace(/(?:x|\*)\s*\d+/i, '')
+                .replace(/Rp\s*[\d.,]+/gi, '')
+                .trim() || `Layanan ${idx + 1}`;
+            
+            const unitPrice = qty > 0 ? Math.round(subtotal / qty) : subtotal;
+            return { nama, qty, unitPrice, subtotal };
+        });
+}
+
+async function resolveHistoryKolomJItems_(rec) {
+    let rmRows = typeof getRekamMedisRowsForModal === 'function' ? getRekamMedisRowsForModal() : [];
+    
+    // Pastikan selalu ada data Rekam Medis segar bila memori kosong atau orderId belum ketemu
+    const hasMatchInCache = Array.isArray(rmRows) && rmRows.length > 0 && Boolean(pickBestRekamMedisRowForHistory_(rec, rmRows));
+    if (!hasMatchInCache) {
+        try {
+            const url = `${APPS_SCRIPT_URL}${APPS_SCRIPT_URL.includes('?') ? '&' : '?'}sheet=Rekam%20Medis&action=getRekamMedis&_t=${Date.now()}`;
+            const res = await fetch(url);
+            const data = await res.json();
+            const fetchedRows = Array.isArray(data?.rekamMedis) ? data.rekamMedis : (Array.isArray(data?.data) ? data.data : []);
+            if (fetchedRows.length > 0) {
+                rmRows = fetchedRows;
+                if (typeof berandaCache !== 'undefined') {
+                    berandaCache.rekamMedis = fetchedRows;
+                }
+            }
+        } catch (err) {
+            console.warn('Gagal mengambil Rekam Medis untuk struk riwayat:', err);
+        }
+    }
+    
+    const matched = pickBestRekamMedisRowForHistory_(rec, rmRows);
+    return matched ? matched.parsedItems : [];
+}
+
+const PAYMENT_HISTORY_CACHE_KEY = 'sehatplus_payment_history_cache_v2';
 const PAYMENT_HISTORY_PAGE_SIZE = 10;
 
 let paymentHistoryVisibleCount = PAYMENT_HISTORY_PAGE_SIZE;
@@ -8379,7 +8802,8 @@ function loadMorePaymentHistoryBatch_() {
         paymentHistoryList.filter(item =>
             item.nama.toLowerCase().includes(q) ||
             item.tanggalDisplay.toLowerCase().includes(q) ||
-            item.noId.toLowerCase().includes(q)
+            item.noId.toLowerCase().includes(q) ||
+            String(item.noIdPesanan || '').toLowerCase().includes(q)
         ).length;
     
     if (paymentHistoryVisibleCount >= totalFiltered) return;
@@ -8392,11 +8816,9 @@ async function syncPaymentHistoryFromSheet(showLoading = false) {
     
     const loaderEl = document.getElementById('riwayat-loading');
     const listEl = document.getElementById('riwayat-payment-list');
-    // Selalu sembunyikan animasi loading & tampilkan list langsung
     if (loaderEl) loaderEl.classList.add('hidden');
     if (listEl) listEl.classList.remove('hidden');
     
-    // Hydrate instan dari cache jika memori masih kosong
     if (!Array.isArray(paymentHistoryList) || paymentHistoryList.length === 0) {
         const cached = readPaymentHistoryCache_();
         if (cached.length > 0) {
@@ -8444,7 +8866,8 @@ function renderPaymentHistoryList(query = '', resetLimit = null) {
         paymentHistoryList.filter(item =>
             item.nama.toLowerCase().includes(q) ||
             item.tanggalDisplay.toLowerCase().includes(q) ||
-            item.noId.toLowerCase().includes(q)
+            item.noId.toLowerCase().includes(q) ||
+            String(item.noIdPesanan || '').toLowerCase().includes(q)
         );
     
     if (subEl) {
@@ -8465,6 +8888,8 @@ function renderPaymentHistoryList(query = '', resetLimit = null) {
     
     const cardsHtml = visibleItems.map((item, idx) => `
         <div onclick="openReceiptFromHistory(${item.index})"
+            data-sync-key="${item.syncKey || ''}"
+            data-order-id="${item.noIdPesanan || ''}"
             style="animation-delay: ${Math.min((idx % PAYMENT_HISTORY_PAGE_SIZE) * 35, 240)}ms;"
             class="history-payment-card bg-white hover:bg-[#F8FBFF] rounded-[20px] p-3.5 shadow-soft border border-slate-100 flex items-center justify-between gap-3 cursor-pointer group">
             <div class="flex items-center gap-3 min-w-0">
@@ -8478,6 +8903,7 @@ function renderPaymentHistoryList(query = '', resetLimit = null) {
                     <p class="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5 mt-0.5 truncate">
                         <i class="fa-regular fa-calendar text-[10px] text-[#1565C0]"></i>
                         <span>${item.tanggalDisplay}</span>
+                        ${item.visitCountOnDay > 1 ? `<span class="px-1.5 py-0.5 rounded bg-blue-50 text-[#1565C0] text-[9.5px] font-bold">Kunjungan #${item.visitSeq}</span>` : ''}
                     </p>
                 </div>
             </div>
@@ -8505,7 +8931,6 @@ function renderPaymentHistoryList(query = '', resetLimit = null) {
     listEl.innerHTML = cardsHtml + footerHtml;
 }
 
-// Pre-render instan dari cache begitu DOM siap agar tidak kosong saat pertama buka tab Riwayat
 (() => {
     const bootRenderRiwayat = () => {
         bindPaymentHistoryInfiniteScroll_();
@@ -8527,23 +8952,39 @@ function renderPaymentHistoryList(query = '', resetLimit = null) {
     }
 })();
 
-function openReceiptFromHistory(itemIndex) {
+async function openReceiptFromHistory(itemIndex) {
     const rec = paymentHistoryList.find(it => it.index === itemIndex);
     if (!rec || typeof openReceiptPage !== 'function') return;
     
-    openReceiptPage({
-        receiptNumber: `#${String(rec.index + 1).padStart(2, '0')}`,
-        dateTimeText: rec.tanggalDisplay,
-        patientId: rec.noId,
-        patientName: rec.nama,
-        items: [{
+    if (typeof applyClinicProfileToUi_ === 'function' && typeof readClinicProfileCache_ === 'function') {
+        applyClinicProfileToUi_(readClinicProfileCache_());
+    }
+    if (typeof syncClinicProfileRealtimeFromSheet === 'function') {
+        syncClinicProfileRealtimeFromSheet(false);
+    }
+    
+    const kolomJItems = await resolveHistoryKolomJItems_(rec);
+    const receiptItems = kolomJItems.length > 0 ?
+        kolomJItems :
+        [{
             nama: 'Biaya Perawatan Klinik',
             qty: 1,
             unitPrice: rec.totalBiaya,
             subtotal: rec.totalBiaya
-        }],
-        totalBiaya: rec.totalBiaya,
-        nominalPembayaran: rec.totalBiaya,
+        }];
+    
+    const summedKolomJ = kolomJItems.reduce((sum, it) => sum + (Number(it.subtotal) || 0), 0);
+    const grandTotal = summedKolomJ > 0 ? summedKolomJ : (Number(rec.totalBiaya) || 0);
+    
+    openReceiptPage({
+        receiptNumber: rec.noIdPesanan ? `#${rec.noIdPesanan}` : `#${String(rec.index + 1).padStart(2, '0')}`,
+        dateTimeText: rec.tanggalDisplay,
+        patientId: rec.noId,
+        patientName: rec.nama,
+        orderId: rec.noIdPesanan || '',
+        items: receiptItems,
+        totalBiaya: grandTotal,
+        nominalPembayaran: grandTotal,
         kembalian: 0
     });
 }
