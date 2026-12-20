@@ -811,7 +811,7 @@ html, body {
                 opacity 0.25s ease;
 }
 
-/* ==================== MODAL POP-UP DAFTAR LAYANAN KLINIK ==================== */
+/* ==================== BOTTOM SHEET: DAFTAR LAYANAN KLINIK ==================== */
 .services-modal-backdrop {
     opacity: 0;
     visibility: hidden;
@@ -826,13 +826,14 @@ html, body {
 
 .services-modal-card {
     opacity: 0;
-    transform: translateY(18px) scale(0.96);
+    transform: translateY(100%);
     transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+                transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
 }
 .services-modal-backdrop.is-open .services-modal-card {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
 }
 
 /* ==================== LOGIN, REGISTER & REFRESH LOADER ==================== */
@@ -966,4 +967,81 @@ html, body {
   .logout-icon-wiggle {
     animation: logoutIconWiggle 2.2s ease-in-out infinite;
   }
-  
+/* ==================== ONBOARDING KLINIK: FULL-BLEED SHEET MOTION ==================== */
+@keyframes clinicSheetRise {
+    0% { opacity: 0; transform: translateY(36px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clinicHeroFade {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clinicAmbientPulse {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+    50% { transform: translate3d(12px, -10px, 0) scale(1.12); opacity: 1; }
+}
+
+@keyframes clinicRowStagger {
+    0% { opacity: 0; transform: translateX(-8px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+#clinic-onboarding-screen:not(.hidden) .clinic-hero-anim {
+    animation: clinicHeroFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#clinic-onboarding-screen:not(.hidden) .clinic-sheet-full {
+    animation: clinicSheetRise 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#clinic-onboarding-screen:not(.hidden) .clinic-row-anim {
+    animation: clinicRowStagger 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.clinic-glow-orb {
+    animation: clinicAmbientPulse 7s ease-in-out infinite;
+}
+
+.clinic-field-line {
+    transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.clinic-field-line:focus-within {
+    border-color: #1565C0;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px -6px rgba(21, 101, 192, 0.28);
+}
+
+.clinic-submit-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.clinic-submit-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-110%);
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clinic-submit-shine:hover::after {
+    transform: translateX(110%);
+}
+.clinic-sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    transition: background-color 0.24s ease, backdrop-filter 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.clinic-sticky-header.is-scrolled {
+    background-color: rgba(7, 26, 62, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 28px rgba(4, 15, 38, 0.35);
+}
