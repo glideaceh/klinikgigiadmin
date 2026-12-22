@@ -133,20 +133,71 @@ function saveClinicProfileCache_(klinikData) {
 }
 
 function applyClinicProfileToUi_(klinik) {
-  if (!klinik) return;
-  const namaKlinik = String(klinik.namaKlinik || '').trim();
-  const logo = String(klinik.logo || '').trim();
-
+  let profile = klinik;
+  if (!profile) {
+    try {
+      const cached = localStorage.getItem('sehatplus_klinik_profile_v1');
+      if (cached) profile = JSON.parse(cached);
+    } catch (_) {}
+  }
+  if (!profile || typeof profile !== 'object') return;
+  
+  const namaKlinik = String(profile.namaKlinik || profile.nama || '').trim();
+  const alamat = String(profile.alamatKlinik || profile.alamat || '').trim();
+  const noHpKlinik = String(
+    profile.noHpKlinik || profile.noHp || profile.telepon || profile.hp || ''
+  ).trim();
+  const namaPemilik = String(
+    profile.namaPemilik || profile.pemilik || profile.dokter || ''
+  ).trim();
+  const logo = String(profile.logo || '').trim();
+  
   if (namaKlinik) {
     document.querySelectorAll('[data-clinic-name]').forEach((el) => {
       el.textContent = namaKlinik;
     });
   }
+  
+  if (alamat) {
+    document.querySelectorAll('[data-clinic-address]').forEach((el) => {
+      el.textContent = alamat;
+    });
+  }
+  
+  if (noHpKlinik) {
+    document.querySelectorAll('[data-clinic-phone]').forEach((el) => {
+      el.textContent = noHpKlinik;
+    });
+    document.querySelectorAll('[data-clinic-phone-label]').forEach((el) => {
+      el.textContent = `HP: ${noHpKlinik}`;
+    });
+  }
+  
+  if (namaPemilik) {
+    document.querySelectorAll('[data-clinic-owner]').forEach((el) => {
+      el.textContent = namaPemilik;
+    });
+    document.querySelectorAll('[data-clinic-owner-label]').forEach((el) => {
+      el.textContent = `Terapis: ${namaPemilik}`;
+    });
+  }
+  
   if (logo) {
     document.querySelectorAll('[data-clinic-logo]').forEach((img) => {
+      img.onerror = () => {
+        img.classList.add('hidden');
+        const cardFallback = document.getElementById('card-clinic-logo-fallback');
+        if (cardFallback) cardFallback.classList.remove('hidden');
+      };
       img.src = logo;
       img.classList.remove('hidden');
     });
+    
+    const receiptFallback = document.getElementById('receipt-clinic-logo-fallback');
+    if (receiptFallback) receiptFallback.classList.add('hidden');
+    
+    const cardFallback = document.getElementById('card-clinic-logo-fallback');
+    if (cardFallback) cardFallback.classList.add('hidden');
   }
 }
 
