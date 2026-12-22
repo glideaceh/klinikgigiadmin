@@ -1034,7 +1034,7 @@ html, body {
 .clinic-sticky-header {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 10;
     transition: background-color 0.24s ease, backdrop-filter 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
