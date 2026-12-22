@@ -2281,22 +2281,23 @@
     <div id="printable-patient-card" class="rounded-2xl bg-gradient-to-br from-[#1565C0] via-[#1868D6] to-[#0D47A1] p-4 text-white shadow-blue-glow relative overflow-hidden">
         <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
 
-        <!-- Header Klinik & Logo -->
-        <div class="relative z-10 flex items-center justify-between gap-2 pb-3 border-b border-white/20">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-white text-[#1565C0] flex items-center justify-center shrink-0 shadow-xs">
-                    <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none">
-                        <path d="M14.5 7C9.8 7 6.5 10.7 6.5 15.8C6.5 20.6 8.6 24.4 9.7 28.8C10.9 33.6 11.4 41 15.2 41C18.3 41 19.3 35.2 21.5 32.3C22.4 31.1 23.2 30.6 24 30.6C24.8 30.6 25.6 31.1 26.5 32.3C28.7 35.2 29.7 41 32.8 41C36.6 41 37.1 33.6 38.3 28.8C39.4 24.4 41.5 20.6 41.5 15.8C41.5 10.7 38.2 7 33.5 7C30.3 7 27.6 8.8 24 8.8C20.4 8.8 17.7 7 14.5 7Z" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <div class="min-w-0">
-                    <p class="text-xs font-extrabold leading-tight truncate">Klinik Gigi SehatPlus</p>
-                    <p class="text-[10px] text-blue-100 truncate">HP: 0812-8899-7766</p>
-                    <p class="text-[10px] text-blue-100 truncate">Dokter: drg. Nadia Putri</p>
-                </div>
-            </div>
-            <span class="text-[9.5px] font-extrabold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full shrink-0">Kartu RM</span>
+     <!-- Header Klinik & Logo -->
+<div class="relative z-10 flex items-center justify-between gap-2 pb-3 border-b border-white/20">
+    <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white text-[#1565C0] flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+            <img id="card-clinic-logo" data-clinic-logo alt="Logo Klinik" class="hidden w-full h-full object-cover" />
+            <svg id="card-clinic-logo-fallback" class="w-6 h-6" viewBox="0 0 48 48" fill="none">
+                <path d="M14.5 7C9.8 7 6.5 10.7 6.5 15.8C6.5 20.6 8.6 24.4 9.7 28.8C10.9 33.6 11.4 41 15.2 41C18.3 41 19.3 35.2 21.5 32.3C22.4 31.1 23.2 30.6 24 30.6C24.8 30.6 25.6 31.1 26.5 32.3C28.7 35.2 29.7 41 32.8 41C36.6 41 37.1 33.6 38.3 28.8C39.4 24.4 41.5 20.6 41.5 15.8C41.5 10.7 38.2 7 33.5 7C30.3 7 27.6 8.8 24 8.8C20.4 8.8 17.7 7 14.5 7Z" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
         </div>
+        <div class="min-w-0">
+            <p id="card-clinic-name" data-clinic-name class="text-xs font-extrabold leading-tight truncate">Klinik Gigi SehatPlus</p>
+            <p id="card-clinic-phone" data-clinic-phone-label class="text-[10px] text-blue-100 truncate">HP: 0812-8899-7766</p>
+            <p id="card-clinic-owner" data-clinic-owner-label class="text-[10px] text-blue-100 truncate">Dokter: drg. Nadia Putri</p>
+        </div>
+    </div>
+    <span class="text-[9.5px] font-extrabold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full shrink-0">Kartu RM</span>
+</div>
 
         <!-- Identitas Pasien + QR Code -->
 <div class="relative z-10 pt-3.5 flex items-center justify-between gap-3">
@@ -2797,8 +2798,8 @@
                 Praktek Dental Terapis Wirza
             </h2>
             <p class="text-[13.5px] text-gray-800 leading-snug">
-                <span id="receipt-clinic-address" class="block whitespace-pre-line">Jln. AMD Ir. Seulanga No. 3&#10;Kota Banda Aceh</span>
-                <span id="receipt-clinic-phone" class="block">08116856191</span>
+                <span id="receipt-clinic-address" data-clinic-address class="block whitespace-pre-line">Jln. AMD Ir. Seulanga No. 3&#10;Kota Banda Aceh</span>
+<span id="receipt-clinic-phone" data-clinic-phone class="block">08116856191</span>
             </p>
         </div>
         
@@ -5261,6 +5262,30 @@ async function renderPatientCardCanvas() {
         await document.fonts.ready;
     }
     
+    // Ambil data profil klinik dari localStorage (cache sheet Klinik)
+    let klinikProfile = {};
+    try {
+        const cached = localStorage.getItem('sehatplus_klinik_profile_v1');
+        if (cached) klinikProfile = JSON.parse(cached) || {};
+    } catch (_) {}
+    
+    const namaKlinik = String(klinikProfile.namaKlinik || klinikProfile.nama || '').trim() || 'Klinik Gigi SehatPlus';
+    const noHpKlinik = String(klinikProfile.noHpKlinik || klinikProfile.noHp || klinikProfile.telepon || klinikProfile.hp || '').trim() || '0812-8899-7766';
+    const namaPemilik = String(klinikProfile.namaPemilik || klinikProfile.pemilik || klinikProfile.dokter || '').trim() || 'drg. Nadia Putri';
+    const logoSrc = String(klinikProfile.logo || '').trim();
+    
+    // Helper load gambar logo untuk Canvas
+    const loadImage = (src) => new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+    });
+    
+    const clinicLogoImg = await loadImage(logoSrc);
+    
     const qrCanvas = document.querySelector('#card-qr-container canvas');
     const qrImg = document.querySelector('#card-qr-container img');
     
@@ -5317,7 +5342,7 @@ async function renderPatientCardCanvas() {
     }
     ctx.restore();
     
-    // 3. Badge Logo Klinik (pas di tengah kotak putih)
+    // 3. Badge Logo Klinik (gambar dari sheet Klinik atau fallback emoji gigi)
     const boxX = 42;
     const boxY = 34;
     const boxSize = 96;
@@ -5327,24 +5352,48 @@ async function renderPatientCardCanvas() {
     ctx.roundRect(boxX, boxY, boxSize, boxSize, 22);
     ctx.fill();
     
-    ctx.fillStyle = '#1565C0';
-    ctx.font = 'bold 46px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('🦷', boxX + boxSize / 2, boxY + boxSize / 2 + 2);
+    if (clinicLogoImg) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxSize, boxSize, 22);
+        ctx.clip();
+        
+        // Object-fit: cover agar logo selalu proporsional dan memenuhi kotak
+        const imgRatio = clinicLogoImg.width / clinicLogoImg.height;
+        let drawW = boxSize;
+        let drawH = boxSize;
+        let drawX = boxX;
+        let drawY = boxY;
+        
+        if (imgRatio > 1) {
+            drawW = boxSize * imgRatio;
+            drawX = boxX - (drawW - boxSize) / 2;
+        } else {
+            drawH = boxSize / imgRatio;
+            drawY = boxY - (drawH - boxSize) / 2;
+        }
+        ctx.drawImage(clinicLogoImg, drawX, drawY, drawW, drawH);
+        ctx.restore();
+    } else {
+        ctx.fillStyle = '#1565C0';
+        ctx.font = 'bold 46px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🦷', boxX + boxSize / 2, boxY + boxSize / 2 + 2);
+    }
     
-    // 4. Info Klinik & Dokter
+    // 4. Info Klinik & Pemilik/Terapis (dinamis dari sheet Klinik)
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 29px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Klinik Gigi SehatPlus', 156, 64);
+    ctx.fillText(namaKlinik, 156, 64, 590);
     
     ctx.fillStyle = '#DBEAFE';
     ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('No. HP Klinik: 0812-8899-7766', 156, 94);
-    ctx.fillText('Dokter: drg. Nadia Putri', 156, 122);
+    ctx.fillText(`HP: ${noHpKlinik}`, 156, 94, 590);
+    ctx.fillText(`Terapis: ${namaPemilik}`, 156, 122, 590);
     
     // 5. Garis pemisah atas
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
