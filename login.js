@@ -1,9 +1,97 @@
 const AUTH_SESSION_KEY = 'sehatplus_akun_session_v1';
 const CLINIC_PROFILE_CACHE_KEY = 'sehatplus_klinik_profile_v1';
+const LOCK_STORAGE_KEY = 'sehatplus_daftar_locked_v1';
+const LOCK_POLL_INTERVAL_MS = 5000;
+
 let authPhotoBase64 = '';
 let clinicLogoBase64 = '';
 let __refreshLoaderDismissed = false;
 let __refreshLoaderMinTimer = null;
+let __isDaftarLocked = false;
+let __lockTimerId = null;
+
+function readCachedLock_() {
+  try {
+    return localStorage.getItem(LOCK_STORAGE_KEY) === '1';
+  } catch (_) {
+    return false;
+  }
+}
+
+function writeCachedLock_(locked) {
+  try {
+    localStorage.setItem(LOCK_STORAGE_KEY, locked ? '1' : '0');
+  } catch (_) {}
+}
+
+function applyDaftarLockState_(isLocked, persist = true) {
+  __isDaftarLocked = Boolean(isLocked);
+  if (persist) writeCachedLock_(__isDaftarLocked);
+
+  const ctaWrap = document.getElementById('auth-register-cta');
+  const btnLoginDaftar = document.getElementById('btn-daftar-sekarang');
+  const btnSubmitReg = document.getElementById('btn-submit-register');
+
+  if (ctaWrap) {
+    ctaWrap.classList.toggle('hidden', __isDaftarLocked);
+    ctaWrap.style.display = __isDaftarLocked ? 'none' : '';
+  }
+
+  if (btnLoginDaftar) {
+    btnLoginDaftar.classList.toggle('hidden', __isDaftarLocked);
+    btnLoginDaftar.disabled = __isDaftarLocked;
+    btnLoginDaftar.setAttribute('aria-hidden', String(__isDaftarLocked));
+  }
+
+  if (btnSubmitReg) {
+    btnSubmitReg.classList.toggle('hidden', __isDaftarLocked);
+    btnSubmitReg.disabled = __isDaftarLocked;
+  }
+
+  const regForm = document.getElementById('form-auth-register');
+  if (__isDaftarLocked && regForm && !regForm.classList.contains('hidden')) {
+    switchAuthMode('login');
+  }
+}
+
+function resolveGasUrl_() {
+  if (typeof APPS_SCRIPT_URL === 'string' && APPS_SCRIPT_URL.trim()) return APPS_SCRIPT_URL.trim();
+  if (typeof GAS_URL === 'string' && GAS_URL.trim()) return GAS_URL.trim();
+  if (typeof API_URL === 'string' && API_URL.trim()) return API_URL.trim();
+  if (typeof SCRIPT_URL === 'string' && SCRIPT_URL.trim()) return SCRIPT_URL.trim();
+  if (typeof WEB_APP_URL === 'string' && WEB_APP_URL.trim()) return WEB_APP_URL.trim();
+  if (typeof window.APPS_SCRIPT_URL === 'string' && window.APPS_SCRIPT_URL.trim()) return window.APPS_SCRIPT_URL.trim();
+  if (typeof window.GAS_URL === 'string' && window.GAS_URL.trim()) return window.GAS_URL.trim();
+  if (typeof window.API_URL === 'string' && window.API_URL.trim()) return window.API_URL.trim();
+  return '';
+}
+
+async function syncDaftarLockRealtime_() {
+  const baseUrl = resolveGasUrl_();
+  if (!baseUrl) return;
+
+  try {
+    const sep = baseUrl.includes('?') ? '&' : '?';
+    const url = `${baseUrl}${sep}sheet=akses&action=getAksesDaftar&_t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return;
+
+    const data = await res.json();
+    if (data && data.success) {
+      applyDaftarLockState_(Boolean(data.locked), true);
+    }
+  } catch (err) {
+    console.warn('[Lock] Gagal sinkronisasi sheet Akses:', err);
+  }
+}
+
+function startDaftarLockPolling_() {
+  // Terapkan cache segera tanpa menimpa cache sebelum fetch selesai
+  applyDaftarLockState_(readCachedLock_(), false);
+  if (__lockTimerId) return;
+  syncDaftarLockRealtime_();
+  __lockTimerId = window.setInterval(syncDaftarLockRealtime_, LOCK_POLL_INTERVAL_MS);
+}
 
 function notifyBerandaRendered() {
   window.__BERANDA_RENDER_DONE__ = true;
@@ -415,7 +503,9 @@ function togglePasswordVisibility(inputId, btnEl) {
 }
 
 function switchAuthMode(mode) {
-  const isRegister = mode === 'register';
+  const locked = __isDaftarLocked || readCachedLock_();
+  const isRegister = mode === 'register' && !locked;
+
   const titleEl = document.getElementById('auth-title');
   const subEl = document.getElementById('auth-subtitle');
   const heroLogin = document.getElementById('auth-hero-login');
@@ -437,6 +527,9 @@ function switchAuthMode(mode) {
       ? 'Buat akun baru untuk menikmati layanan kami'
       : 'Masuk ke akun Anda untuk melanjutkan layanan kami';
   }
+
+  // Jaga agar tombol Daftar Sekarang tetap sinkron dengan status kunci
+  applyDaftarLockState_(locked, false);
 
   const activeForm = isRegister ? regForm : loginForm;
   if (activeForm) {
@@ -523,6 +616,7 @@ function lockAuthScreen() {
   shell?.classList.add('auth-locked');
   authScreen?.classList.remove('hidden');
   document.getElementById('clinic-onboarding-screen')?.classList.add('hidden');
+  applyDaftarLockState_(readCachedLock_(), false);
   switchAuthMode('login');
 }
 
@@ -594,6 +688,12 @@ async function submitLoginAkun(event) {
 
 async function submitRegisterAkun(event) {
   event.preventDefault();
+  if (__isDaftarLocked || readCachedLock_()) {
+    switchAuthMode('login');
+    showToast('Pendaftaran akun sedang ditutup sementara', { type: 'warning', title: 'Pendaftaran Dikunci' });
+    return;
+  }
+
   const btn = document.getElementById('btn-submit-register');
   const orig = btn.innerHTML;
   btn.disabled = true;
@@ -643,6 +743,19 @@ async function submitRegisterAkun(event) {
     btn.innerHTML = orig;
   }
 }
+
+// Mulai polling Lock Akses Daftar Sekarang + cek ulang saat tab aktif kembali
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startDaftarLockPolling_, { once: true });
+} else {
+  startDaftarLockPolling_();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    syncDaftarLockRealtime_();
+  }
+});
 
 // Cek sesi saat halaman dimuat / di-refresh: tahan loader sampai data beranda ter-render
 (() => {
